@@ -104,6 +104,20 @@ export const CUSTOM: Record<string, CustomInvite> = {
       venue: "Jodhpur · Ahmednagar",
     },
   },
+  "nazrul-weds-nagma": {
+    title: "Walima · Nazrul & Nagma",
+    description: "Thursday 31 December 2026 · 8:00 PM · Pearl Banquet, Mazgaon — tap to open",
+    themeColor: "#f3e4e1",
+    poster: "/custom/nazrul-weds-nagma/poster.webp",
+    og: {
+      p: { id: "blush", name: "Blush", bg: "#f3e4e1", ink: "#5a3a3d", accent: "#9c7a4a", soft: "#ecd3cf" },
+      art: "/custom/nazrul-weds-nagma/og.jpg",
+      title: "Walima",
+      names: "Nazrul & Nagma",
+      date: "Thursday 31 December 2026",
+      venue: "Pearl Banquet, Mazgaon",
+    },
+  },
 };
 
 export const customFor = (slug: string): CustomInvite | null => (Object.hasOwn(CUSTOM, slug) ? CUSTOM[slug] : null);

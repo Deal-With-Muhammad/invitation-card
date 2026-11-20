@@ -15,6 +15,7 @@ export const CUSTOM_PAGES: Record<string, () => Promise<ComponentType<{ data?: I
   "shifa-and-arbaz-2": () => import("./shifa-and-arbaz-2").then((m) => m.Invite),
   "kagalwala-silver-jubilee": () => import("./kagalwala-silver-jubilee").then((m) => m.Invite),
   "akib-weds-riza": () => import("./akib-weds-riza").then((m) => m.Invite),
+  "nazrul-weds-nagma": () => import("./nazrul-weds-nagma").then((m) => m.Invite),
 };
 
 /** Custom pages whose details come from their row, so the editor previews the page itself. */
