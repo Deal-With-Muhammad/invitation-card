@@ -7,13 +7,16 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 
 import { CODE_MINUTES } from "@/lib/server/session";
 
-// Sign-in emails go out through Cloudflare Email Service: the `EMAIL` binding in wrangler.jsonc
-// (dealwithmuhammad.com is onboarded under Email Service → Email Sending). That service gives a
-// new account a small daily quota (200 emails, shared by every DWM site), and on a busy day it
+// Sign-in emails go out through Cloudflare Email Service: the `EMAIL` binding in wrangler.jsonc.
+// The sender is the MAIL_FROM var (a domain onboarded under Email Service → Email Sending);
+// without it, the address used before the move to enveloved.com. That service gives a
+// new account a small daily quota (200 emails, shared with the owner's other sites), and on a busy day it
 // runs out. So when Cloudflare refuses an email, the same email goes out through Gmail instead
 // (the Worker secrets SMTP_USER and SMTP_PASS: a Gmail address and an app password).
 
-const FROM = { email: "me@dealwithmuhammad.com", name: "DWM Invite" };
+const NAME = "Enveloved";
+/** The Gmail account's own "send as" address: Gmail rewrites any other sender. */
+const GMAIL_FROM = "me@dealwithmuhammad.com";
 
 type EmailBinding = {
   send(message: { from: { email: string; name: string }; to: string; subject: string; text: string; html: string }): Promise<{ messageId: string }>;
@@ -40,9 +43,11 @@ let cloudflareFullUntil = 0;
 // Values pasted into a host's settings often pick up quotes or a trailing space.
 const clean = (v: string | undefined) => (v ?? "").trim().replace(/^(["'])(.*)\1$/, "$2").trim();
 
+const from = () => ({ email: clean(process.env.MAIL_FROM) || GMAIL_FROM, name: NAME });
+
 const page = (code: string, link: string) => `<div style="background:#f5f0e6;padding:32px 16px;font-family:Georgia,'Times New Roman',serif;color:#1e2a28">
   <div style="max-width:440px;margin:0 auto;background:#fffcf6;border-radius:20px;padding:32px 28px">
-    <p style="font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#806235;margin:0">DWM Invite</p>
+    <p style="font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#806235;margin:0">Enveloved</p>
     <h1 style="font-weight:normal;font-size:28px;margin:12px 0 8px">Your sign-in code</h1>
     <p style="font-family:system-ui,sans-serif;font-size:15px;line-height:1.5;color:#5d6965;margin:0 0 20px">Enter this code on the sign-in page. It works for ${CODE_MINUTES} minutes.</p>
     <p style="font-family:ui-monospace,Menlo,monospace;font-size:34px;letter-spacing:.35em;background:#1c5652;color:#ffffff;text-align:center;padding:16px;border-radius:14px;margin:0 0 20px">${code}</p>
@@ -52,8 +57,8 @@ const page = (code: string, link: string) => `<div style="background:#f5f0e6;pad
 </div>`;
 
 export async function sendCode(to: string, code: string, link: string) {
-  const subject = `Your DWM Invite code: ${code}`;
-  const text = `Your DWM Invite sign-in code is ${code}. It works for ${CODE_MINUTES} minutes.\n\nOr sign in with this link: ${link}\n\nDidn't ask for this? You can ignore this email.`;
+  const subject = `Your Enveloved code: ${code}`;
+  const text = `Your Enveloved sign-in code is ${code}. It works for ${CODE_MINUTES} minutes.\n\nOr sign in with this link: ${link}\n\nDidn't ask for this? You can ignore this email.`;
   const mail = process.env.NODE_ENV === "production" ? binding() : null;
   if (!mail) {
     if (process.env.NODE_ENV === "production") throw new Error("The EMAIL binding is missing");
@@ -66,7 +71,7 @@ export async function sendCode(to: string, code: string, link: string) {
   let refused: unknown = new MailLimitError("Cloudflare's daily quota is used up");
   if (Date.now() >= cloudflareFullUntil || !gmail) {
     try {
-      await mail.send({ from: FROM, to, subject, text, html: page(code, link) });
+      await mail.send({ from: from(), to, subject, text, html: page(code, link) });
       return;
     } catch (e) {
       refused = e;
@@ -79,7 +84,7 @@ export async function sendCode(to: string, code: string, link: string) {
   const boundary = randomBytes(12).toString("hex");
   const part = (type: string, body: string) => `--${boundary}\r\nContent-Type: ${type}; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n${Buffer.from(body).toString("base64").replace(/.{76}/g, "$&\r\n")}\r\n`;
   const message = [
-    `From: ${FROM.name} <${FROM.email}>`,
+    `From: ${NAME} <${GMAIL_FROM}>`,
     `To: ${to}`,
     `Subject: ${subject}`,
     `Date: ${new Date().toUTCString()}`,

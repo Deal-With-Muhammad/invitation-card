@@ -55,7 +55,7 @@ export const en = {
     language: "Language",
     backToCover: "Back to cover",
 
-    madeWith: "Made with DWM Invite",
+    madeWith: "Made with Enveloved",
     makeYours: "Make your own invitation",
   },
 

@@ -52,7 +52,7 @@ export const fa: Copy = {
     language: "زبان",
     backToCover: "بازگشت به جلد",
 
-    madeWith: "ساخته‌شده با DWM Invite",
+    madeWith: "ساخته‌شده با Enveloved",
     makeYours: "دعوت‌نامهٔ خودتان را بسازید",
   },
 

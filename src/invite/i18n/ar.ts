@@ -52,7 +52,7 @@ export const ar: Copy = {
     language: "اللغة",
     backToCover: "العودة إلى الغلاف",
 
-    madeWith: "صُنعت باستخدام DWM Invite",
+    madeWith: "صُنعت باستخدام Enveloved",
     makeYours: "اصنع دعوتك الخاصة",
   },
 

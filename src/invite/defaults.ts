@@ -24,7 +24,7 @@ const ev = (p: Partial<EventItem>): EventItem => ({
   start: "19:00",
   end: "22:30",
   venue: "The Grand Ballroom",
-  address: "Jalan Ampang, 50450 Kuala Lumpur, Malaysia",
+  address: "14 Garden Avenue",
   mapUrl: "",
   note: "",
   ...p,
@@ -48,8 +48,8 @@ export function sampleFor(occasion: Occasion): Sample {
   const islamic = { bismillah: "calligraphy" as const, salam: true };
   const plain = { bismillah: "none" as const, salam: false };
   const contacts = [
-    { name: "Hamid (family)", phone: "+60 12-345 6789" },
-    { name: "Sara (family)", phone: "+60 17-654 3210" },
+    { name: "Hamid (family)", phone: "+1 555 010 0142" },
+    { name: "Sara (family)", phone: "+1 555 010 0178" },
   ];
   switch (occasion) {
     case "wedding":
@@ -59,9 +59,9 @@ export function sampleFor(occasion: Occasion): Sample {
         hosts: "Mr & Mrs Tariq Siddiqui\nMr & Mrs Faisal Malik",
         milestone: "",
         events: [
-          ev({ title: "Mehndi", date: addDays(d, -1), start: "19:30", end: "23:30", venue: "Malik Residence", address: "Jalan Setiabakti 5, Bukit Damansara, 50490 Kuala Lumpur" }),
-          ev({ title: "Nikah & Baraat", date: d, start: "11:00", end: "15:00", venue: "Masjid Wilayah Persekutuan", address: "Jalan Tuanku Abdul Halim, 50480 Kuala Lumpur" }),
-          ev({ title: "Walima", date: addDays(d, 1), start: "19:30", end: "23:00", venue: "The Grand Ballroom", address: "Jalan Ampang, 50450 Kuala Lumpur" }),
+          ev({ title: "Mehndi", date: addDays(d, -1), start: "19:30", end: "23:30", venue: "Malik Residence", address: "5 Orchard Lane" }),
+          ev({ title: "Nikah & Baraat", date: d, start: "11:00", end: "15:00", venue: "Central Mosque", address: "2 Mosque Road" }),
+          ev({ title: "Walima", date: addDays(d, 1), start: "19:30", end: "23:00", venue: "The Grand Ballroom", address: "14 Garden Avenue" }),
         ],
         schedule: [],
         contacts,
@@ -73,7 +73,7 @@ export function sampleFor(occasion: Occasion): Sample {
         people: couple("Yusuf", "Yusuf Rahman", "Mr & Mrs Abdul Rahman", "Maryam", "Maryam Iqbal", "Mr & Mrs Javed Iqbal"),
         hosts: "Mr & Mrs Abdul Rahman\nMr & Mrs Javed Iqbal",
         milestone: "",
-        events: [ev({ start: "15:00", end: "17:00", venue: "Masjid As-Salam", address: "Jalan Damai, 47301 Petaling Jaya, Selangor" })],
+        events: [ev({ start: "15:00", end: "17:00", venue: "Masjid As-Salam", address: "4 Mosque Road" })],
         schedule: [
           { time: "3:00 PM", title: "Arrival of guests" },
           { time: "3:30 PM", title: "Nikah ceremony" },
@@ -104,7 +104,7 @@ export function sampleFor(occasion: Occasion): Sample {
         people: couple("Danish", "Danish Ali", "", "Aiza", "Aiza Sheikh", ""),
         hosts: "The Sheikh family",
         milestone: "",
-        events: [ev({ title: "Mehndi Night", start: "20:00", end: "", venue: "Sheikh Residence", address: "Lorong Maarof, Bangsar, 59000 Kuala Lumpur" })],
+        events: [ev({ title: "Mehndi Night", start: "20:00", end: "", venue: "Sheikh Residence", address: "8 Maple Close" })],
         schedule: [
           { time: "8:00 PM", title: "Dholki and songs" },
           { time: "9:00 PM", title: "Mehndi rasm" },
@@ -133,7 +133,7 @@ export function sampleFor(occasion: Occasion): Sample {
         people: [person("Daniel", "Daniel Lim"), person("Sofia", "Sofia Tan")],
         hosts: "",
         milestone: "",
-        events: [ev({ title: "Reception", start: "19:00", end: "23:00", venue: "Rooftop at The Linden", address: "Jalan Sultan Ismail, 50250 Kuala Lumpur" })],
+        events: [ev({ title: "Reception", start: "19:00", end: "23:00", venue: "Rooftop at The Linden", address: "21 Park Street" })],
         schedule: [
           { time: "7:00 PM", title: "Cocktails" },
           { time: "8:00 PM", title: "Dinner and speeches" },
@@ -148,9 +148,9 @@ export function sampleFor(occasion: Occasion): Sample {
         people: [person("Hana")],
         hosts: "",
         milestone: "7",
-        events: [ev({ title: "Birthday party", start: "15:00", end: "18:00", venue: "Our place", address: "12 Jalan Bunga Raya, 47400 Petaling Jaya" })],
+        events: [ev({ title: "Birthday party", start: "15:00", end: "18:00", venue: "Our place", address: "12 Willow Road" })],
         schedule: [],
-        contacts: [{ name: "Hana's mum", phone: "+60 12-345 6789" }],
+        contacts: [{ name: "Hana's mum", phone: "+1 555 010 0142" }],
         dressColors: [],
         show: { dress: false, gifts: false },
       };
@@ -160,7 +160,7 @@ export function sampleFor(occasion: Occasion): Sample {
         people: [person("Aleena", "Aleena Yusuf")],
         hosts: "Yusuf & Hira",
         milestone: "",
-        events: [ev({ title: "Aqiqah", start: "12:30", end: "15:30", venue: "Our home", address: "Jalan SS 2/24, 47300 Petaling Jaya" })],
+        events: [ev({ title: "Aqiqah", start: "12:30", end: "15:30", venue: "Our home", address: "24 Willow Road" })],
         schedule: [],
         contacts,
         dressColors: [],
@@ -173,9 +173,9 @@ export function sampleFor(occasion: Occasion): Sample {
         people: [person("Sana", "Sana Bilal")],
         hosts: "Her sisters",
         milestone: "",
-        events: [ev({ title: "Baby shower", start: "14:00", end: "17:00", venue: "The Tea Room", address: "Bangsar Village, 59100 Kuala Lumpur" })],
+        events: [ev({ title: "Baby shower", start: "14:00", end: "17:00", venue: "The Tea Room", address: "3 Market Square" })],
         schedule: [],
-        contacts: [{ name: "Amna", phone: "+60 12-345 6789" }],
+        contacts: [{ name: "Amna", phone: "+1 555 010 0142" }],
         dressColors: ["#f4d9c6", "#bfd8d2", "#f6efe3"],
         show: { dress: false },
       };
@@ -186,7 +186,7 @@ export function sampleFor(occasion: Occasion): Sample {
         people: [person("The Rahman family")],
         hosts: "",
         milestone: "",
-        events: [ev({ title: "Eid lunch", start: "13:00", end: "17:00", venue: "Rahman House", address: "Jalan Kiara 3, Mont Kiara, 50480 Kuala Lumpur" })],
+        events: [ev({ title: "Eid lunch", start: "13:00", end: "17:00", venue: "Rahman House", address: "17 Hillside Drive" })],
         schedule: [],
         contacts: [],
         dressColors: [],
@@ -198,7 +198,7 @@ export function sampleFor(occasion: Occasion): Sample {
         people: [person("Ayaan", "Ayaan Malik")],
         hosts: "",
         milestone: "Class of 2026",
-        events: [ev({ title: "Graduation party", start: "18:30", end: "22:00", venue: "The Courtyard", address: "Jalan Maarof, Bangsar, 59000 Kuala Lumpur" })],
+        events: [ev({ title: "Graduation party", start: "18:30", end: "22:00", venue: "The Courtyard", address: "9 Maple Close" })],
         schedule: [],
         contacts: [],
         dressColors: [],
@@ -210,7 +210,7 @@ export function sampleFor(occasion: Occasion): Sample {
         people: [person("Faisal"), person("Hira")],
         hosts: "",
         milestone: "",
-        events: [ev({ title: "Housewarming", start: "16:00", end: "21:00", venue: "Our new home", address: "No. 8, Jalan Setia Murni, 47500 Subang Jaya" })],
+        events: [ev({ title: "Housewarming", start: "16:00", end: "21:00", venue: "Our new home", address: "8 Meadow Lane" })],
         schedule: [],
         contacts: [],
         dressColors: [],
@@ -222,7 +222,7 @@ export function sampleFor(occasion: Occasion): Sample {
         people: [person("Kamran"), person("Nadia")],
         hosts: "Their children",
         milestone: "25 years",
-        events: [ev({ title: "Anniversary dinner", start: "19:30", end: "22:30", venue: "Olive Tree Restaurant", address: "Jalan Telawi, Bangsar, 59100 Kuala Lumpur" })],
+        events: [ev({ title: "Anniversary dinner", start: "19:30", end: "22:30", venue: "Olive Tree Restaurant", address: "6 Market Square" })],
         schedule: [],
         contacts: [],
         dressColors: ["#c9a35f", "#efe6d8"],
@@ -234,7 +234,7 @@ export function sampleFor(occasion: Occasion): Sample {
         people: [person("Laila")],
         hosts: "",
         milestone: "",
-        events: [ev({ title: "Dinner party", start: "19:30", end: "23:00", venue: "Laila's place", address: "Jalan Kiara, Mont Kiara, 50480 Kuala Lumpur" })],
+        events: [ev({ title: "Dinner party", start: "19:30", end: "23:00", venue: "Laila's place", address: "12 Hillside Drive" })],
         schedule: [],
         contacts: [],
         dressColors: [],
@@ -249,10 +249,10 @@ const MUSIC_OFF: Occasion[] = ["nikah", "aqiqah"];
 function allFunctions(): EventItem[] {
   const d = sampleDate();
   return [
-    ev({ title: "Mayoun", date: addDays(d, -3), start: "16:00", end: "19:00", venue: "Malik Residence", address: "Jalan Setiabakti 5, Bukit Damansara, 50490 Kuala Lumpur" }),
-    ev({ title: "Mehndi", date: addDays(d, -1), start: "19:30", end: "23:30", venue: "The Courtyard", address: "Jalan Tun Razak, 50400 Kuala Lumpur" }),
-    ev({ title: "Baraat", date: d, start: "18:00", end: "22:30", venue: "Grand Marquee", address: "Jalan Ampang, 50450 Kuala Lumpur" }),
-    ev({ title: "Walima", date: addDays(d, 1), start: "19:30", end: "23:00", venue: "The Grand Ballroom", address: "Jalan Sultan Ismail, 50250 Kuala Lumpur" }),
+    ev({ title: "Mayoun", date: addDays(d, -3), start: "16:00", end: "19:00", venue: "Malik Residence", address: "5 Orchard Lane" }),
+    ev({ title: "Mehndi", date: addDays(d, -1), start: "19:30", end: "23:30", venue: "The Courtyard", address: "30 Riverside Walk" }),
+    ev({ title: "Baraat", date: d, start: "18:00", end: "22:30", venue: "Grand Marquee", address: "14 Garden Avenue" }),
+    ev({ title: "Walima", date: addDays(d, 1), start: "19:30", end: "23:00", venue: "The Grand Ballroom", address: "21 Park Street" }),
   ];
 }
 
@@ -279,7 +279,7 @@ export function newInvite(template: string, occasion: Occasion, palette: string,
   const oneDay =
     (template === "nacre" || template === "heirloom") && occasion === "wedding"
       ? {
-          events: [ev({ start: "16:30", end: "22:30", venue: "The Grand Ballroom", address: "Jalan Ampang, 50450 Kuala Lumpur" })],
+          events: [ev({ start: "16:30", end: "22:30", venue: "The Grand Ballroom", address: "14 Garden Avenue" })],
           schedule: [
             { time: "4:30 PM", title: "Welcome" },
             { time: "5:00 PM", title: "Ceremony" },

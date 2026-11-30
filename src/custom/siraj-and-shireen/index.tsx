@@ -412,8 +412,8 @@ function Closing() {
       </p>
       <Rule />
       <p className="sns-small">2 &amp; 4 December 2026 · Hyderabad</p>
-      <a className="sns-credit" href="https://invite.dealwithmuhammad.com/?ref=invite" target="_blank" rel="noopener">
-        Made with DWM Invite
+      <a className="sns-credit" href="https://enveloved.com/?ref=invite" target="_blank" rel="noopener">
+        Made with Enveloved
       </a>
     </footer>
   );

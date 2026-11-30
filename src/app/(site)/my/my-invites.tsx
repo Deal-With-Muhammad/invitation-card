@@ -4,7 +4,7 @@ import { Button, buttonVariants } from "@heroui/react";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 
-import { forgetInvite, loadDraft, loadMine, type MyInvite } from "@/components/editor/storage";
+import { fetchFromOldAddress, forgetInvite, loadDraft, loadMine, type MyInvite } from "@/components/editor/storage";
 import { isUnlimited, visitsLeft } from "@/components/editor/visits";
 import { UnlockButton } from "@/components/unlock";
 import { metaFor } from "@/invite/templates/catalog";
@@ -43,6 +43,8 @@ export function MyInvites() {
   }, []);
 
   useEffect(() => {
+    // Invitations made at the old address are fetched from there once.
+    if (fetchFromOldAddress("/my")) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- reads this device's saved invitations
     refresh();
     const d = loadDraft();
@@ -163,7 +165,7 @@ function InviteList({ rows, onRemove }: { rows: Row[]; onRemove?: (slug: string)
           <div className="min-w-0 flex-1">
             <p className="truncate font-serif text-[19px]">{m.names || m.slug}</p>
             <p className="truncate text-[13px] text-muted">
-              {metaFor(m.template).name} · invite.dealwithmuhammad.com/{m.slug}
+              {metaFor(m.template).name} · enveloved.com/{m.slug}
             </p>
             {m.gone ? (
               <p className="mt-1.5 text-[13px] text-wax">No longer online</p>

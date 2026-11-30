@@ -31,7 +31,7 @@ function calendar(e: Ev) {
     title: `${e.name} · Shifa & Arbaz`,
     start: e.start,
     end,
-    details: `${e.note} ${e.time}\n${VENUE.name}, ${VENUE.address}\n\nhttps://invite.dealwithmuhammad.com/${SLUG}`,
+    details: `${e.note} ${e.time}\n${VENUE.name}, ${VENUE.address}\n\nhttps://enveloved.com/${SLUG}`,
     location: `${VENUE.name}, ${VENUE.address}`,
   });
 }

@@ -4,7 +4,7 @@ import { Input, Label, ListBox, Select, TextArea, TextField, buttonVariants } fr
 import { useState } from "react";
 
 import { OCCASIONS, type Occasion } from "@/invite/types";
-import { AUTHOR } from "@/lib/dwm";
+import { site } from "@/lib/site";
 import { OCCASION_LABEL } from "@/lib/filters";
 
 /** Builds the request and opens it in WhatsApp or email. Nothing is sent from this page. */
@@ -15,7 +15,7 @@ export function CustomForm() {
   const [idea, setIdea] = useState("");
 
   const message = [
-    "Hi, I'd like a custom invitation from DWM Invite.",
+    "Hi, I'd like a custom invitation from Enveloved.",
     name && `Name: ${name}`,
     `Occasion: ${OCCASION_LABEL[occasion]}`,
     date && `Date: ${date}`,
@@ -65,7 +65,7 @@ export function CustomForm() {
           aria-disabled={!ready}
           tabIndex={ready ? undefined : -1}
           className={buttonVariants({ size: "lg", className: "bg-[#1f7a4d] px-5 text-[15px] text-white hover:bg-[#17663f]" })}
-          href={`${AUTHOR.whatsapp}?text=${encodeURIComponent(message)}`}
+          href={`${site.whatsapp}?text=${encodeURIComponent(message)}`}
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -75,7 +75,7 @@ export function CustomForm() {
           aria-disabled={!ready}
           tabIndex={ready ? undefined : -1}
           className={buttonVariants({ variant: "outline", size: "lg", className: "px-5 text-[15px]" })}
-          href={`mailto:${AUTHOR.email}?subject=${encodeURIComponent("Custom invitation request")}&body=${encodeURIComponent(message)}`}
+          href={`mailto:${site.email}?subject=${encodeURIComponent("Custom invitation request")}&body=${encodeURIComponent(message)}`}
         >
           Send by email
         </a>

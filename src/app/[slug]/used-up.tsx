@@ -1,13 +1,11 @@
 import Link from "next/link";
 
 import { UnlockButton } from "@/components/unlock";
-import { AUTHOR } from "@/lib/dwm";
-
-const PHONE = "+60 11-3986 5270";
+import { site } from "@/lib/site";
 
 /** Shown to everyone once an invitation has used all its visits. */
 export function VisitsUsedUp({ slug, limit, template }: { slug: string; limit: number; template: string }) {
-  const ask = `Hi Muhammad, my DWM Invite invitation (invite.dealwithmuhammad.com/${slug}) has used its ${limit} visits. I'd like unlimited visits.`;
+  const ask = `Hi, my Enveloved invitation (${site.host}/${slug}) has used its ${limit} visits. I'd like unlimited visits.`;
   return (
     <main className="grid min-h-dvh place-items-center bg-deep px-6 py-10 text-center text-ivory">
       <div className="w-full max-w-sm rounded-[28px] border border-gold/60 p-8">
@@ -22,21 +20,21 @@ export function VisitsUsedUp({ slug, limit, template }: { slug: string; limit: n
           <UnlockButton slug={slug} template={template} tone="dark" />
         </div>
 
-        <p className="mt-7 text-[14px] leading-relaxed text-ivory/75">Rather talk first, or want a custom design? Message me.</p>
+        <p className="mt-7 text-[14px] leading-relaxed text-ivory/75">Rather talk first, or want a custom design? Message us.</p>
         <div className="mt-3 grid gap-2.5">
           <a
-            href={`${AUTHOR.whatsapp}?text=${encodeURIComponent(ask)}`}
+            href={`${site.whatsapp}?text=${encodeURIComponent(ask)}`}
             target="_blank"
             rel="noopener"
             className="rounded-full border border-gold-light/70 px-5 py-3 text-[15px] text-ivory"
           >
-            WhatsApp {PHONE}
+            Message us on WhatsApp
           </a>
           <a
-            href={`mailto:${AUTHOR.email}?subject=${encodeURIComponent(`Unlimited visits for /${slug}`)}&body=${encodeURIComponent(ask)}`}
+            href={`mailto:${site.email}?subject=${encodeURIComponent(`Unlimited visits for /${slug}`)}&body=${encodeURIComponent(ask)}`}
             className="rounded-full border border-gold-light/40 px-5 py-3 text-[15px] text-ivory/90"
           >
-            {AUTHOR.email}
+            {site.email}
           </a>
         </div>
         <p className="mt-6 text-[13px] leading-relaxed text-ivory/60">

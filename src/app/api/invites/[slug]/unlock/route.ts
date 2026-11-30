@@ -30,7 +30,7 @@ export async function POST(req: Request, ctx: Ctx) {
   const { slug } = await ctx.params;
   const store = getStore();
   if (!store || !SLUG_RE.test(slug)) return NextResponse.json({ error: "This invitation doesn't exist." }, { status: 404 });
-  if (!paymentsEnabled()) return NextResponse.json({ error: "Payments aren't switched on yet. Please message me on WhatsApp instead." }, { status: 503 });
+  if (!paymentsEnabled()) return NextResponse.json({ error: "Payments aren't switched on yet. Please message us instead." }, { status: 503 });
   if ((await store.hit(`inv:rl:unlock:${clientIp(req.headers)}`, 3600)) > 20)
     return NextResponse.json({ error: "Too many tries. Please wait a little and try again." }, { status: 429 });
   const rec = await store.get(slug);
@@ -48,6 +48,6 @@ export async function POST(req: Request, ctx: Ctx) {
     return NextResponse.json({ url });
   } catch (e) {
     console.error(e);
-    return NextResponse.json({ error: "The payment page couldn't be opened. Please try again, or message me on WhatsApp." }, { status: 502 });
+    return NextResponse.json({ error: "The payment page couldn't be opened. Please try again, or message us." }, { status: 502 });
   }
 }

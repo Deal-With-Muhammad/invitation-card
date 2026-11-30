@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 import { Editor } from "@/components/editor/editor";
-import { rememberInvite, tokenFor } from "@/components/editor/storage";
+import { fetchFromOldAddress, rememberInvite, tokenFor } from "@/components/editor/storage";
 import { resolve } from "@/invite/resolve";
 import type { InviteData } from "@/invite/types";
 
@@ -25,6 +25,8 @@ export function EditLoader({ slug }: { slug: string }) {
     const fromHash = new URLSearchParams(window.location.hash.slice(1)).get("k");
     const token = (key.current ??= fromHash || tokenFor(slug));
     if (fromHash) history.replaceState(null, "", window.location.pathname + window.location.search);
+    // No key here: it may be saved under the old address, so look there once.
+    if (!token && fetchFromOldAddress(window.location.pathname + window.location.search)) return;
     // Without a key on this device, the signed-in account it's saved to also works.
     fetch(`/api/invites/${slug}`, { headers: token ? { "x-edit-token": token } : {} })
       .then(async (res) => {

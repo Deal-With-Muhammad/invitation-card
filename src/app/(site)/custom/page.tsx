@@ -24,7 +24,7 @@ export default function CustomPage() {
           {[
             ["Tell us about it", "Send a few lines about the occasion and the look you want."],
             ["Get ideas and a quote", "We'll reply on WhatsApp or email with a direction and a price before any work starts."],
-            ["Share your link", "You get your own invitation link, editable like every other DWM Invite card."],
+            ["Share your link", "You get your own invitation link, editable like every other Enveloved card."],
           ].map(([t, d], i) => (
             <li key={t} className="grid grid-cols-[32px_1fr] gap-3">
               <span className="grid size-7 place-items-center rounded-full bg-paper-2 text-[13px] font-semibold">{i + 1}</span>

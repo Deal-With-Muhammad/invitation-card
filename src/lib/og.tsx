@@ -102,8 +102,8 @@ const CARDS: Pick<Palette, "bg" | "ink" | "accent">[] = [
 ];
 
 /** The share card for the site and its pages. */
-export async function renderSiteOg({ eyebrow = "Free online invitation maker", headline = "Invitations worth opening.", sub = "Weddings · Nikah · Mehndi · Birthdays · Aqiqah", palette }: { eyebrow?: string; headline?: string; sub?: string; palette?: Palette } = {}) {
-  const text = `${eyebrow}${headline}${sub}${site.host}DWM Invite`;
+export async function renderSiteOg({ eyebrow = "Online invitation maker", headline = "Invitations worth opening.", sub = "Weddings · Engagements · Birthdays · Baby showers", palette }: { eyebrow?: string; headline?: string; sub?: string; palette?: Palette } = {}) {
+  const text = `${eyebrow}${headline}${sub}${site.host}${site.name}`;
   const f = await fonts([
     ["Cormorant Garamond", text, 500, false],
     ["Great Vibes", "Zara&Ibrahim", 400, false],
@@ -129,7 +129,7 @@ export async function renderSiteOg({ eyebrow = "Free online invitation maker", h
       <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: 640 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
           <div style={{ display: "flex", width: 46, height: 46, borderRadius: 12, background: "#1c5652", border: "2px solid #d8be8a" }} />
-          <div style={{ display: "flex", fontSize: 34 }}>DWM Invite</div>
+          <div style={{ display: "flex", fontSize: 34 }}>{site.name}</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 20, letterSpacing: 4, textTransform: "uppercase", color: "#d8be8a" }}>{eyebrow}</div>

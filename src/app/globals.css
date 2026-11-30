@@ -24,7 +24,7 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* DWM Invite: three colours, like a classic wedding suite.
+/* Enveloved: three colours, like a classic wedding suite.
    Deep teal grounds it, antique gold warms it, ivory softens it.
    Gold is too light for small text on ivory, so small gold text uses
    --gold-ink, and buttons on the dark teal use the lighter --gold-light. */

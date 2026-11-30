@@ -9,8 +9,8 @@ import { GROUPS, groupOf, NEW_DESIGNS, PREMIUM_DESIGNS } from "@/lib/groups";
 import { PREMIUM_LINK, PremiumDesigns } from "@/components/premium-designs";
 
 export const metadata: Metadata = {
-  title: "Invitation Templates: Wedding, Nikah, Mehndi, Birthday & More",
-  description: `Browse ${CATALOG.length} animated invitation templates for weddings, nikah, walima, mehndi, birthdays, aqiqah and parties. Free to use and share as a link.`,
+  title: "Wedding Invitation Templates & Designs for Every Occasion",
+  description: `Browse ${CATALOG.length} animated invitation templates for weddings, engagements, receptions, birthdays, baby showers and parties, plus nikah, walima and mehndi. Free to use and share as a link.`,
   alternates: { canonical: "/templates" },
 };
 

@@ -476,8 +476,8 @@ function Closing() {
         </p>
         <Rule />
         <p className="anr-small">Nikah 14 December · Walima 30 December 2026</p>
-        <a className="anr-credit" href="https://invite.dealwithmuhammad.com/?ref=invite" target="_blank" rel="noopener">
-          Made with DWM Invite
+        <a className="anr-credit" href="https://enveloved.com/?ref=invite" target="_blank" rel="noopener">
+          Made with Enveloved
         </a>
       </div>
     </footer>

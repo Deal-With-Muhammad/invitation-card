@@ -52,7 +52,7 @@ export const ms: Copy = {
     language: "Bahasa",
     backToCover: "Kembali ke muka depan",
 
-    madeWith: "Dihasilkan dengan DWM Invite",
+    madeWith: "Dihasilkan dengan Enveloved",
     makeYours: "Hasilkan kad jemputan anda sendiri",
   },
 

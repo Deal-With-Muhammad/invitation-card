@@ -32,7 +32,7 @@ export default function Home() {
           ["Invitations", "that", "open"],
           ["like", "a", "film."],
         ]}
-        lede="Pick a design, add your names and venues, and send one link on WhatsApp. Guests tap it and the card opens like a little film, then the music starts and every function and map is inside."
+        lede="Pick a design, add your names and venues, and send one link by WhatsApp, text or email. Guests tap it and the card opens like a little film, then the music starts and every event and map is inside."
         secondary={{ href: "#try", label: "Try it with your names" }}
         links={[PREMIUM_LINK, ...rows.map((g) => ({ id: g.id, label: g.id === "new" ? "New" : g.title.split(",")[0].split(" &")[0] }))]}
       />
@@ -57,7 +57,7 @@ export default function Home() {
         <div>
           <h2 className="font-serif text-[30px] leading-tight sm:text-[38px]">Type your names, see your card</h2>
           <p className="mt-3 max-w-md text-[16px] leading-relaxed text-muted">
-            Every design prints your names, dates and venues as real text, in English, Urdu, Malay, Arabic and more. Change a name and the card changes with it.
+            Every design prints your names, dates and venues as real text, in English, Spanish, French, Arabic, Urdu and more. Change a name and the card changes with it.
           </p>
         </div>
         <TryIt />

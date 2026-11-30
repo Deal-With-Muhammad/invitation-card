@@ -14,13 +14,14 @@ export const landingMetadata = (slug: string) => pageMetadata(PAGES[slug]);
 export function LandingPage({ slug }: { slug: string }) {
   const page = PAGES[slug];
   const ms = page.lang === "ms";
-  const items = galleryItems(page.occasion, page.occasions, page.featured);
+  const all = galleryItems(page.occasion, page.designs ? undefined : page.occasions, page.featured);
+  const items = page.designs ? all.filter((it) => page.designs?.includes(it.meta.id)) : all;
   return (
     <main lang={page.lang} className="mx-auto max-w-6xl px-4 pt-10 sm:px-6 sm:pt-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(buildPageJsonLd(page)) }} />
       <nav aria-label="Breadcrumb" className="mb-6 text-[13.5px] text-muted">
         <Link href="/" className="hover:text-ink">
-          DWM Invite
+          Enveloved
         </Link>{" "}
         / <span className="text-ink">{page.label}</span>
       </nav>
@@ -32,16 +33,20 @@ export function LandingPage({ slug }: { slug: string }) {
       </Link>
 
       <section className="mt-16">
-        <h2 className="mb-6 font-serif text-[30px]">{ms ? "Pilih reka bentuk" : "Designs for this occasion"}</h2>
+        <h2 className="mb-6 font-serif text-[30px]">{page.galleryHeading ?? (ms ? "Pilih reka bentuk" : "Designs for this occasion")}</h2>
         <Gallery items={items} occasion={page.occasion} showFilters={false} />
       </section>
 
       {page.sections.map((s) => (
         <section key={s.id} id={s.id} className="mt-20 scroll-mt-6">
           <h2 className="mb-8 font-serif text-[30px] sm:text-[36px]">{s.heading}</h2>
-          {s.body && <p className="max-w-2xl text-[16px] leading-relaxed text-muted">{s.body}</p>}
+          {s.body?.split("\n\n").map((para) => (
+            <p key={para} className="max-w-2xl text-[16px] leading-relaxed text-muted [&+p]:mt-4">
+              {para}
+            </p>
+          ))}
           {s.items && (
-            <ol className={`grid gap-8 ${s.items.length === 3 ? "md:grid-cols-3" : "sm:grid-cols-2"}`}>
+            <ol className={`grid gap-8 ${s.body ? "mt-8 " : ""}${s.items.length === 3 ? "md:grid-cols-3" : "sm:grid-cols-2"}`}>
               {s.items.map((it, i) => (
                 <li key={it.term}>
                   {s.id === page.steps && <span className="grid size-8 place-items-center rounded-full bg-paper-2 text-[14px] font-semibold">{i + 1}</span>}

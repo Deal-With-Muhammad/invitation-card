@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  // DWM Invite on Cloudflare Workers (built with OpenNext), moved from AWS Amplify in Nov 2026.
+  // Enveloved (enveloved.com; called DWM Invite until Dec 2026) on Cloudflare Workers, built with OpenNext.
+  // The Worker keeps its first name so its secrets and history stay.
   // Secrets (set once with `npx wrangler secret put NAME`): SUPABASE_SERVICE_ROLE (also signs sign-in
   // codes and sessions: changing it signs everyone out), SUPABASE_ANON_KEY,
   // LEMONSQUEEZY_API_KEY, LEMONSQUEEZY_WEBHOOK_SECRET (live mode).
@@ -11,14 +12,23 @@
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "observability": { "enabled": true },
-  // Sign-in emails (src/lib/server/mail.ts): Cloudflare Email Service, sending as me@dealwithmuhammad.com.
+  // Sign-in emails (src/lib/server/mail.ts): Cloudflare Email Service, sending as the MAIL_FROM var below.
   "send_email": [{ "name": "EMAIL" }],
-  // The site's address. The DNS record for "invite" is proxied (orange cloud) so this route serves it.
-  "routes": [{ "pattern": "invite.dealwithmuhammad.com/*", "zone_name": "dealwithmuhammad.com" }],
+  // The site's address, enveloved.com (Cloudflare makes the DNS records for custom domains), and
+  // the address it had before, which must keep working: every invitation sent out so far uses it.
+  // Its "invite" DNS record is proxied (orange cloud) so the route serves it. See next.config.ts.
+  "routes": [
+    { "pattern": "enveloved.com", "custom_domain": true },
+    { "pattern": "www.enveloved.com", "custom_domain": true },
+    { "pattern": "invite.dealwithmuhammad.com/*", "zone_name": "dealwithmuhammad.com" }
+  ],
   // Lemon Squeezy LIVE ids (product 1529959). The API key and webhook signing secret are
   // wrangler secrets. These must be set here: values in .env.local (test mode) are bundled
   // into the Worker at build time and are only used when the Worker itself has no value.
   "vars": {
+    // The sender of sign-in emails. enveloved.com is onboarded for Email Sending (and Email Routing
+    // forwards info@enveloved.com to the owner's inbox).
+    "MAIL_FROM": "info@enveloved.com",
     "ADMIN_EMAILS": "iammuhammadahmad90@gmail.com",
     "LEMONSQUEEZY_STORE_ID": "219679",
     "LEMONSQUEEZY_VARIANT_REGULAR": "2380027",

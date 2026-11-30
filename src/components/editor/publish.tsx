@@ -17,7 +17,7 @@ import { isPremium } from "@/lib/groups";
 
 import { visitLimitFor, visitsLeft } from "./visits";
 
-const HOST = "invite.dealwithmuhammad.com";
+const HOST = "enveloved.com";
 
 export const origin = () => (typeof window === "undefined" ? `https://${HOST}` : window.location.origin);
 
@@ -113,7 +113,7 @@ export function ShareCard({ data, slug, token }: { data: InviteData; slug: strin
             It&apos;s saved on this device. To edit from another phone or after clearing your browser, you&apos;ll need this link. Don&apos;t share it with guests.
           </p>
           <CopyField value={editUrl} label="Copy private edit link" />
-          <a className="mt-2 inline-block text-[13px] text-brand underline underline-offset-4" href={`https://wa.me/?text=${encodeURIComponent(`My DWM Invite edit link (keep private): ${editUrl}`)}`} target="_blank" rel="noopener noreferrer">
+          <a className="mt-2 inline-block text-[13px] text-brand underline underline-offset-4" href={`https://wa.me/?text=${encodeURIComponent(`My Enveloved edit link (keep private): ${editUrl}`)}`} target="_blank" rel="noopener noreferrer">
             Send it to myself on WhatsApp
           </a>
         </div>

@@ -46,7 +46,7 @@ export function icsFile(events: ResolvedEvent[], titleFor: (e: ResolvedEvent) =>
       const { start, end } = range(e);
       return [
         "BEGIN:VEVENT",
-        `UID:${e.id}-${i}@invite.dealwithmuhammad.com`,
+        `UID:${e.id}-${i}@enveloved.com`,
         `DTSTAMP:${now}`,
         e.allDay ? `DTSTART;VALUE=DATE:${dayStamp(start)}` : `DTSTART:${stamp(start)}`,
         e.allDay ? `DTEND;VALUE=DATE:${dayStamp(end)}` : `DTEND:${stamp(end)}`,
@@ -57,7 +57,7 @@ export function icsFile(events: ResolvedEvent[], titleFor: (e: ResolvedEvent) =>
         "END:VEVENT",
       ].filter(Boolean);
     });
-  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//DWM Invite//EN", "CALSCALE:GREGORIAN", ...body, "END:VCALENDAR"]
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Enveloved//EN", "CALSCALE:GREGORIAN", ...body, "END:VCALENDAR"]
     .map(fold)
     .join("\r\n");
 }

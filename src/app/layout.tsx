@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Geist } from "next/font/google";
 import Script from "next/script";
 
-import { AUTHOR, DWM_ORIGIN } from "@/lib/dwm";
+import { DWM_ORIGIN } from "@/lib/dwm";
 import { site } from "@/lib/site";
 
 import "./globals.css";
@@ -23,9 +23,9 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: site.name,
   keywords: site.keywords,
-  authors: [{ name: AUTHOR.name, url: AUTHOR.url }],
-  creator: AUTHOR.name,
-  publisher: AUTHOR.name,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  publisher: site.name,
   category: "Design",
   alternates: { canonical: "/" },
   formatDetection: { email: false, telephone: false, address: false },
@@ -57,13 +57,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <head>
-        <link rel="me" href={AUTHOR.url} />
         <link rel="alternate" type="text/plain" title="LLM-friendly summary" href="/llms.txt" />
       </head>
       <body className={`${geist.variable} ${cormorant.variable} min-h-dvh overflow-x-clip`}>
         {children}
-        {/* Shared DWM visitor analytics (cookie-free page views + window.dwm(event)).
-            Only counts on *.dealwithmuhammad.com, so local dev is ignored. */}
+        {/* Cookie-free visitor analytics (page views + window.dwm(event)). It only
+            counts on the live hosts, so local dev is ignored. */}
         <Script src={`${DWM_ORIGIN}/dwm.js`} data-site={site.id} strategy="afterInteractive" />
       </body>
     </html>

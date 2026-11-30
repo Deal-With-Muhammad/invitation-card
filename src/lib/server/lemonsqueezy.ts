@@ -36,11 +36,11 @@ export async function createCheckout({ slug, tier, names, returnUrl, email }: Ch
       attributes: {
         product_options: {
           name: "Unlimited visits",
-          description: `For the invitation invite.dealwithmuhammad.com/${slug}${names ? ` (${names})` : ""}. A one-time payment: the link opens for everyone, as often as they like.`,
+          description: `For the invitation enveloved.com/${slug}${names ? ` (${names})` : ""}. A one-time payment: the link opens for everyone, as often as they like.`,
           redirect_url: returnUrl,
           receipt_button_text: "Back to your invitation",
           receipt_link_url: returnUrl,
-          receipt_thank_you_note: `Unlimited visits are now on for invite.dealwithmuhammad.com/${slug}.`,
+          receipt_thank_you_note: `Unlimited visits are now on for enveloved.com/${slug}.`,
           enabled_variants: [Number(variantFor(tier))],
         },
         checkout_options: { embed: false, media: false, logo: true, button_color: "#1c5652" },

@@ -1,6 +1,7 @@
 "use client";
 
 import type { InviteData } from "@/invite/types";
+import { site } from "@/lib/site";
 
 // What this browser remembers: the invitation being drafted, and the invitations
 // published from here (with their private edit tokens).
@@ -38,3 +39,43 @@ export const loadMine = () => read<MyInvite[]>(MINE, []);
 export const rememberInvite = (inv: MyInvite) => write(MINE, [inv, ...loadMine().filter((m) => m.slug !== inv.slug)].slice(0, 50));
 export const forgetInvite = (slug: string) => write(MINE, loadMine().filter((m) => m.slug !== slug));
 export const tokenFor = (slug: string) => loadMine().find((m) => m.slug === slug)?.token ?? null;
+
+// ── The move to enveloved.com ──
+// The keys above were saved under the old address by anyone who made an invitation
+// there. A browser on the new address fetches them once: see /api/handoff.
+
+export const IMPORTED = "enveloved:imported";
+/** After this, nobody is sent to the old address any more. */
+const IMPORT_UNTIL = Date.UTC(2027, 11, 1);
+
+/**
+ * Sends this browser to the old address once, to bring back what it saved there.
+ * Returns true if the page is leaving. `back` must not carry a private key.
+ */
+export function fetchFromOldAddress(back: string) {
+  try {
+    if (window.location.hostname !== site.host || Date.now() > IMPORT_UNTIL || localStorage.getItem(IMPORTED)) return false;
+    // Marked before leaving, so a failed trip is never repeated.
+    localStorage.setItem(IMPORTED, "asked");
+    window.location.replace(`https://${site.legacyHost}/api/handoff?back=${encodeURIComponent(back)}`);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Adds the old address's saved invitations (and its draft, if there's none here) to this browser. */
+export function mergeSaved(saved: { mine?: string | null; draft?: string | null }) {
+  try {
+    const old = saved.mine ? (JSON.parse(saved.mine) as MyInvite[]) : [];
+    if (Array.isArray(old) && old.length) {
+      const here = loadMine();
+      const have = new Set(here.map((m) => m.slug));
+      const add = old.filter((m) => m && typeof m.slug === "string" && typeof m.token === "string" && !have.has(m.slug));
+      if (add.length) write(MINE, [...here, ...add].slice(0, 50));
+    }
+    if (saved.draft && !localStorage.getItem(DRAFT)) localStorage.setItem(DRAFT, saved.draft);
+  } catch {
+    /* a damaged copy is ignored */
+  }
+}

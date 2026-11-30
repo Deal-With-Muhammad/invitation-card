@@ -52,7 +52,7 @@ export const bn: Copy = {
     language: "ভাষা",
     backToCover: "প্রচ্ছদে ফিরে যান",
 
-    madeWith: "DWM Invite দিয়ে তৈরি",
+    madeWith: "Enveloved দিয়ে তৈরি",
     makeYours: "নিজের আমন্ত্রণপত্র তৈরি করুন",
   },
 

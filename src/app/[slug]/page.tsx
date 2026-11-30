@@ -29,7 +29,7 @@ export async function generateMetadata(props: PageProps<"/[slug]">): Promise<Met
       description,
       robots: { index: false, follow: false },
       alternates: { canonical: `/${slug}` },
-      openGraph: { type: "website", url: `/${slug}`, title, description, siteName: "DWM Invite" },
+      openGraph: { type: "website", url: `/${slug}`, title, description, siteName: "Enveloved" },
       twitter: { card: "summary_large_image", title, description },
     };
   }
@@ -43,7 +43,7 @@ export async function generateMetadata(props: PageProps<"/[slug]">): Promise<Met
     description,
     robots: { index: false, follow: false },
     alternates: { canonical: `/${slug}` },
-    openGraph: { type: "website", url: `/${slug}`, title, description, siteName: "DWM Invite" },
+    openGraph: { type: "website", url: `/${slug}`, title, description, siteName: "Enveloved" },
     twitter: { card: "summary_large_image", title, description },
   };
 }

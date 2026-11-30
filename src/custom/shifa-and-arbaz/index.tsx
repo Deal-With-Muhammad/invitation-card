@@ -112,7 +112,7 @@ function calendarUrl(e: Ev) {
     action: "TEMPLATE",
     text: `${e.name} · Shifa & Arbaz`,
     dates: `${e.ymd}/${end}`,
-    details: `${details}\n\nhttps://invite.dealwithmuhammad.com/${SLUG}`,
+    details: `${details}\n\nhttps://enveloved.com/${SLUG}`,
     location: `${e.stops[0].place.name}, ${e.stops[0].place.address}`,
     ctz: "Asia/Kolkata",
   });
@@ -489,8 +489,8 @@ function Closing() {
       <p>We look forward to celebrating with you.</p>
       <p className="sa-from">With love, the Vankalwala family</p>
       <Rule />
-      <a className="sa-credit" href="https://invite.dealwithmuhammad.com/?ref=invite" target="_blank" rel="noopener">
-        Made with DWM Invite
+      <a className="sa-credit" href="https://enveloved.com/?ref=invite" target="_blank" rel="noopener">
+        Made with Enveloved
       </a>
     </footer>
   );

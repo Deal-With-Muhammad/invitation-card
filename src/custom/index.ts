@@ -1,7 +1,7 @@
 import type { Palette } from "@/invite/templates/types";
 
 // Custom invitations: one-off pages designed for a client, at
-// invite.dealwithmuhammad.com/<slug>. They aren't templates (never in the gallery or
+// enveloved.com/<slug>. They aren't templates (never in the gallery or
 // the editor) and have no visit limit. Each also has a row in the invites table
 // (made by hand, max_views 2147483647) so the link is reserved, visits are counted
 // and the admin lists it. Art and video live in public/custom/<slug>/. The page itself

@@ -1,4 +1,4 @@
-// Share links are invite.dealwithmuhammad.com/<slug>. Slugs come from the names
+// Share links are enveloved.com/<slug>. Slugs come from the names
 // ("zara-and-ibrahim") and can be edited before publishing.
 
 export const SLUG_RE = /^[a-z0-9](?:[a-z0-9-]{1,46}[a-z0-9])$/;
@@ -13,6 +13,10 @@ export const RESERVED = new Set([
   "wedding-invitation-maker", "nikah-invitation-card", "walima-invitation-card", "mehndi-invitation-card",
   "kad-kahwin-digital", "birthday-invitation-maker", "aqiqah-invitation-card", "eid-invitation-card",
   "engagement-invitation-card", "digital-invitation-card", "shadi-card-online",
+  "digital-wedding-invitation", "wedding-invitation-templates", "animated-wedding-invitation", "wedding-invitation-with-rsvp",
+  "save-the-date", "destination-wedding-invitation", "wedding-reception-invitation", "baby-shower-invitation",
+  "anniversary-invitation", "graduation-invitation", "housewarming-invitation", "party-invitation",
+  "invitations", "guides", "cookies", "import",
 ]);
 
 export function slugify(s: string) {

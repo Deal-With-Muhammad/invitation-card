@@ -451,8 +451,8 @@ function Closing({ k }: { k: Details }) {
       <p className="sjb-wish">Here&apos;s to many more years of love, laughter and togetherness.</p>
       <Rule />
       <p className="sjb-small">{k.hosts}</p>
-      <a className="sjb-credit" href="https://invite.dealwithmuhammad.com/?ref=invite" target="_blank" rel="noopener">
-        Made with DWM Invite
+      <a className="sjb-credit" href="https://enveloved.com/?ref=invite" target="_blank" rel="noopener">
+        Made with Enveloved
       </a>
     </footer>
   );

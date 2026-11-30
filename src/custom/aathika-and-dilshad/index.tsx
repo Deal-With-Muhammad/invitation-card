@@ -29,7 +29,7 @@ const CALENDAR = calendarUrl({
   title: "Nikah (after Asr) · Aathika & Dilshad",
   start: START,
   end: END,
-  details: `Nikah after Asr prayer at ${MASJID.name} (${MASJID.address})\nThen at ${HALL.name}, ${HALL.address}\n\nhttps://invite.dealwithmuhammad.com/${SLUG}`,
+  details: `Nikah after Asr prayer at ${MASJID.name} (${MASJID.address})\nThen at ${HALL.name}, ${HALL.address}\n\nhttps://enveloved.com/${SLUG}`,
   location: `${MASJID.name}, ${MASJID.address}`,
 });
 

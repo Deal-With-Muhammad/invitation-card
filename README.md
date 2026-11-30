@@ -2,7 +2,7 @@
 
 Free online invitations you send as a link: weddings, nikah, walima, mehndi,
 engagements, birthdays, aqiqah, graduations, housewarmings and more.
-Live at **invite.dealwithmuhammad.com**.
+Live at **enveloved.com** (until December 2026: DWM Invite at invite.dealwithmuhammad.com, whose links still work).
 
 Pick one of 27 animated designs, type the names, days and venues, choose colours,
 fonts and languages, and publish. Guests get a tap-to-open invitation with a

@@ -52,7 +52,7 @@ export const tr: Copy = {
     language: "Dil",
     backToCover: "Kapağa dön",
 
-    madeWith: "DWM Invite ile hazırlandı",
+    madeWith: "Enveloved ile hazırlandı",
     makeYours: "Kendi davetiyeni oluştur",
   },
 

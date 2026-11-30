@@ -52,7 +52,7 @@ export const es: Copy = {
     language: "Idioma",
     backToCover: "Volver a la portada",
 
-    madeWith: "Hecho con DWM Invite",
+    madeWith: "Hecho con Enveloved",
     makeYours: "Crea tu propia invitación",
   },
 

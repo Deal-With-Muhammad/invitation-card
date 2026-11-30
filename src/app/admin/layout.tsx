@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   // A plain title, so a 404 here doesn't reveal that an admin area exists.
-  title: { absolute: "DWM Invite" },
+  title: { absolute: "Enveloved" },
   robots: { index: false, follow: false, nocache: true },
 };
 

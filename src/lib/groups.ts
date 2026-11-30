@@ -86,10 +86,10 @@ export const TEMPLATE_ORDER = [
 
 /** Rows by function; a design lands in the first group that lists its main occasion, the rest in the last. */
 export const GROUPS: { id: string; title: string; blurb: string; occasions: Occasion[] }[] = [
+  { id: "weddings", title: "Weddings & receptions", blurb: "For the big day and the dinner after it.", occasions: ["wedding", "reception"] },
   { id: "nikah", title: "Nikah, walima & engagement", blurb: "Quiet, warm and made for family.", occasions: ["nikah", "walima", "engagement"] },
-  { id: "weddings", title: "Baraat, weddings & receptions", blurb: "For the big day and the dinner after it.", occasions: ["wedding", "reception"] },
   { id: "mehndi", title: "Mehndi & dholki", blurb: "Colour, music and a little noise.", occasions: ["mehndi"] },
-  { id: "celebrate", title: "Birthdays, aqiqah & every other reason", blurb: "Baby showers, graduations, housewarmings and parties.", occasions: [] },
+  { id: "celebrate", title: "Birthdays, baby showers & every other reason", blurb: "Aqiqah, graduations, housewarmings and parties.", occasions: [] },
 ];
 
 /** Which group a design with this main occasion belongs to. */

@@ -2,25 +2,25 @@ import type { Metadata } from "next";
 
 import type { TemplateMeta } from "@/invite/templates/types";
 
-import { AUTHOR } from "./dwm";
+import type { Guide } from "./guides";
 import type { LandingPage } from "./pages";
 import { site } from "./site";
 
 // JSON-LD built from the same copy that's visible on the page, so structured data
 // never drifts from what people read.
 
-const PERSON_ID = "https://www.dealwithmuhammad.com/#person";
-const person = { "@id": PERSON_ID };
+const ORG_ID = `${site.url}/#organization`;
+const person = { "@id": ORG_ID };
 
 const personNode = {
-  "@type": "Person",
-  "@id": PERSON_ID,
-  name: AUTHOR.name,
-  url: AUTHOR.url,
-  email: `mailto:${AUTHOR.email}`,
-  jobTitle: AUTHOR.jobTitle,
-  address: { "@type": "PostalAddress", addressLocality: "Kuala Lumpur", addressCountry: "MY" },
-  sameAs: [AUTHOR.github, AUTHOR.linkedin, AUTHOR.instagram],
+  "@type": "Organization",
+  "@id": ORG_ID,
+  name: site.name,
+  url: `${site.url}/`,
+  logo: `${site.url}/apple-icon`,
+  email: site.email,
+  description: "Online invitations for weddings and celebrations, sent as a link.",
+  contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: site.email, availableLanguage: ["en"] },
 };
 
 const faqNode = (id: string, faqs: { q: string; a: string }[]) => ({
@@ -173,4 +173,108 @@ export function pageMetadata(page: LandingPage): Metadata {
 /** JSON for a <script type="application/ld+json">, with "<" escaped so it can't close the tag. */
 export function jsonLdString(data: unknown) {
   return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
+/** A plain page (about, pricing, contact, an index): WebPage + breadcrumb, and an FAQ when it shows one. */
+export function buildInfoJsonLd({
+  path,
+  name,
+  description,
+  trail = [],
+  faqs,
+  dateModified = site.updated.iso,
+}: {
+  path: string;
+  name: string;
+  description: string;
+  /** Breadcrumb steps between the home page and this page. */
+  trail?: { name: string; path: string }[];
+  faqs?: { q: string; a: string }[];
+  dateModified?: string;
+}) {
+  const url = `${site.url}${path}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      personNode,
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: `${name} | ${site.name}`,
+        description,
+        inLanguage: "en",
+        dateModified,
+        isPartOf: { "@id": `${site.url}/#website` },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+        publisher: person,
+      },
+      crumbs(url, [...trail.map((t) => ({ name: t.name, url: `${site.url}${t.path}` })), { name, url }]),
+      ...(faqs?.length ? [faqNode(`${url}#faq`, faqs)] : []),
+    ],
+  };
+}
+
+export const guideUrl = (guide: Guide) => `${site.url}/guides/${guide.slug}`;
+
+/** An article under /guides: Article + breadcrumb + FAQ. */
+export function buildGuideJsonLd(guide: Guide) {
+  const url = guideUrl(guide);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      personNode,
+      {
+        "@type": "Article",
+        "@id": `${url}#article`,
+        headline: guide.title,
+        description: guide.description,
+        inLanguage: "en",
+        datePublished: guide.datePublished,
+        dateModified: guide.dateModified,
+        image: `${site.url}/opengraph-image`,
+        author: person,
+        publisher: person,
+        mainEntityOfPage: { "@id": `${url}#webpage` },
+        isPartOf: { "@id": `${site.url}/#website` },
+      },
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: `${guide.title} | ${site.name}`,
+        description: guide.description,
+        inLanguage: "en",
+        dateModified: guide.dateModified,
+        isPartOf: { "@id": `${site.url}/#website` },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+      },
+      crumbs(url, [
+        { name: "Guides", url: `${site.url}/guides` },
+        { name: guide.label, url },
+      ]),
+      faqNode(`${url}#faq`, guide.faqs),
+    ],
+  };
+}
+
+export function guideMetadata(guide: Guide): Metadata {
+  const title = `${guide.title} | ${site.name}`;
+  const path = `/guides/${guide.slug}`;
+  return {
+    title: { absolute: title },
+    description: guide.description,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "article",
+      url: path,
+      siteName: site.name,
+      title,
+      description: guide.description,
+      locale: "en_US",
+      publishedTime: guide.datePublished,
+      modifiedTime: guide.dateModified,
+    },
+    twitter: { card: "summary_large_image", title, description: guide.description },
+  };
 }

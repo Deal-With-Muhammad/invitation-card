@@ -52,7 +52,7 @@ export const ur: Copy = {
     language: "زبان",
     backToCover: "سرورق پر واپس جائیں",
 
-    madeWith: "DWM Invite سے تیار کردہ",
+    madeWith: "Enveloved سے تیار کردہ",
     makeYours: "اپنا دعوت نامہ خود بنائیں",
   },
 

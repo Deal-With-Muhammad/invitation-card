@@ -39,8 +39,6 @@ export function SiteHeader() {
           </div>
         </details>
         <AccountMenu />
-        {/* Google-style launcher for every DWM app, served by the portfolio. */}
-        <dwm-apps current={site.id} />
       </nav>
     </header>
   );

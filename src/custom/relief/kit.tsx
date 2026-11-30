@@ -310,8 +310,8 @@ export function RumScene() {
 
 export function Credit() {
   return (
-    <a className="rl-credit" href="https://invite.dealwithmuhammad.com/?ref=invite" target="_blank" rel="noopener">
-      Made with DWM Invite
+    <a className="rl-credit" href="https://enveloved.com/?ref=invite" target="_blank" rel="noopener">
+      Made with Enveloved
     </a>
   );
 }

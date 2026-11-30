@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 
 const nf = new Intl.NumberFormat("en");
 
-// Public visitor counter from the shared DWM analytics. Renders nothing until the
+// Public visitor counter from the analytics. Renders nothing until the
 // numbers arrive (or at all, if the request is blocked).
 export function VisitCounter() {
   const [visitors, setVisitors] = useState<number | null>(null);

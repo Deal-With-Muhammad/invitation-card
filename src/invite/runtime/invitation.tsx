@@ -33,7 +33,7 @@ type Props = {
   song?: Song;
 };
 
-const SITE = "https://invite.dealwithmuhammad.com";
+const SITE = "https://enveloved.com";
 
 export function Invitation({ data, replay = 0, credit = true, focus = null, song }: Props) {
   const tpl = getTemplate(data.template);
