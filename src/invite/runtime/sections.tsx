@@ -34,7 +34,7 @@ export function Heading({ eyebrow, title, Ornament }: { eyebrow?: string; title:
 /** The Bismillah and/or salam lines, for heroes and the invite section. */
 export function Blessing({ r, className = "" }: { r: Resolved; className?: string }) {
   const b = r.data.bismillah;
-  if (b === "none" && !r.show.salam) return null;
+  if (b === "none" && !r.show.salam && !r.invocation) return null;
   return (
     <div className={`inv-blessing ${className}`}>
       {b === "calligraphy" && <Bismillah className="inv-bism" />}
@@ -43,6 +43,7 @@ export function Blessing({ r, className = "" }: { r: Resolved; className?: strin
           بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
         </p>
       )}
+      {r.invocation && <p className="inv-invocation">{r.invocation}</p>}
     </div>
   );
 }
@@ -293,7 +294,7 @@ function PrayerSection({ r, Ornament }: { r: Resolved; Ornament?: FC }) {
           {r.prayer.arabic}
         </p>
       )}
-      {r.prayer.text && <p className="inv-prayer-text rv">{r.prayer.text}</p>}
+      {r.prayer.text && <p className="inv-prayer-text rv">{lines(r.prayer.text)}</p>}
     </section>
   );
 }

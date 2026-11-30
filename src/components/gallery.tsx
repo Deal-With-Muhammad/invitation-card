@@ -12,7 +12,7 @@ import { FILTERS } from "@/lib/filters";
 export type GalleryItem = { meta: TemplateMeta; thumb: ReactNode };
 
 /** Template cards with occasion chips. Thumbnails are rendered on the server and passed in. */
-export function Gallery({ items, occasion, showFilters = true }: { items: GalleryItem[]; occasion?: Occasion; showFilters?: boolean }) {
+export function Gallery({ items, occasion, faith, showFilters = true }: { items: GalleryItem[]; occasion?: Occasion; faith?: string; showFilters?: boolean }) {
   const [filter, setFilter] = useState("all");
   const f = FILTERS.find((x) => x.id === filter) ?? FILTERS[0];
   const shown = f.occasions.length ? items.filter((it) => it.meta.occasions.some((o) => f.occasions.includes(o))) : items;
@@ -41,7 +41,7 @@ export function Gallery({ items, occasion, showFilters = true }: { items: Galler
       )}
       <ul className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-4 lg:gap-x-6">
         {shown.map((it) => (
-          <GalleryTile key={it.meta.id} item={it} occasion={occasion} />
+          <GalleryTile key={it.meta.id} item={it} occasion={occasion} faith={faith} />
         ))}
       </ul>
       {shown.length === 0 && <p className="py-10 text-center text-muted">No designs for this occasion yet.</p>}
@@ -50,10 +50,11 @@ export function Gallery({ items, occasion, showFilters = true }: { items: Galler
 }
 
 /** One design in the grid: the tile plays its opening, with a play button by its name. */
-function GalleryTile({ item, occasion }: { item: GalleryItem; occasion?: Occasion }) {
+function GalleryTile({ item, occasion, faith }: { item: GalleryItem; occasion?: Occasion; faith?: string }) {
   const { meta, thumb } = item;
   const [control, setControl] = useState<ThumbControl | null>(null);
-  const q = occasion && meta.occasions.includes(occasion) ? `?occasion=${occasion}` : "";
+  const params = [occasion && meta.occasions.includes(occasion) ? `occasion=${occasion}` : "", faith ? `faith=${faith}` : ""].filter(Boolean).join("&");
+  const q = params ? `?${params}` : "";
   return (
     <li className="group">
       <div className="relative transition-transform duration-300 ease-[var(--ease-out)] group-hover:-translate-y-1">

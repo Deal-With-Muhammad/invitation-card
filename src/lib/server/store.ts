@@ -62,6 +62,8 @@ export type Store = {
   update(slug: string, data: InviteData): Promise<void>;
   remove(slug: string): Promise<void>;
   exists(slug: string): Promise<boolean>;
+  /** How many invitations there are. */
+  count(): Promise<number>;
   /** Counts a visit (and where it came from) if any are left. Null if the invitation doesn't exist. */
   registerView(slug: string, info: VisitInfo): Promise<ViewResult | null>;
   /** Invitations saved to an account, newest first. */
@@ -156,6 +158,11 @@ function supabaseStore(): Store {
       if (error) fail("count", error);
       return (count ?? 0) > 0;
     },
+    async count() {
+      const { count, error } = await t().select("slug", { count: "exact", head: true });
+      if (error) fail("count", error);
+      return count ?? 0;
+    },
     async registerView(slug, info) {
       const { data, error } = await db().rpc("register_view", {
         p_slug: slug,
@@ -244,6 +251,9 @@ function fileStore(): Store {
     },
     async exists(slug) {
       return Boolean(load().docs[slug]);
+    },
+    async count() {
+      return Object.keys(load().docs).length;
     },
     async registerView(slug) {
       const s = load();

@@ -1,6 +1,6 @@
 import { copyFor, type Copy } from "./i18n";
 import { formatDate, hijriDate, plainSpaces, zonedToUtc } from "./time";
-import type { EventItem, InviteData, Lang, Occasion } from "./types";
+import type { EventItem, Faith, InviteData, Lang, Occasion } from "./types";
 
 // Turns saved data + the guest's language into exactly what a template prints,
 // so templates never deal with fallbacks, formatting or time zones themselves.
@@ -63,6 +63,8 @@ export type Resolved = {
   when: { weekday: string; date: string; time: string; multi: boolean };
   dress: { title: string; note: string; colors: string[] };
   prayer: { text: string; arabic: string };
+  /** The line at the very top, when there is no Bismillah. */
+  invocation: string;
   gifts: { title: string; note: string };
   show: InviteData["show"] & { bismillah: boolean; salam: boolean };
 };
@@ -73,15 +75,32 @@ const CHILD: Occasion[] = ["aqiqah", "babyshower"];
 const MARRIAGE_DUA = "بَارَكَ اللَّهُ لَهُمَا وَبَارَكَ عَلَيْهِمَا وَجَمَعَ بَيْنَهُمَا فِي خَيْرٍ";
 const CHILD_DUA = "اللَّهُمَّ اجْعَلْهُ مُبَارَكًا وَأَنْبِتْهُ نَبَاتًا حَسَنًا";
 
-export const defaultArabicPrayer = (occasion: Occasion) =>
-  MARRIAGE.includes(occasion) ? MARRIAGE_DUA : CHILD.includes(occasion) ? CHILD_DUA : "";
+/** The opening line for each tradition that has one (Muslim invitations have the Bismillah instead). */
+export const INVOCATION: Partial<Record<Faith, string>> = {
+  hindu: "॥ श्री गणेशाय नमः ॥",
+  christian: "By the grace of God",
+};
+
+// Blessings for traditions other than Islam. They are the same in every language for now.
+const HINDU_MARRIAGE = "With the blessings of Lord Ganesha and of our elders, we invite you to join us and bless the couple as they begin their new life together.";
+const HINDU_CHILD = "With the blessings of the Almighty and of our elders, we welcome our little one. Please join us to shower your love and blessings.";
+const CHRISTIAN_MARRIAGE = "“Love bears all things, believes all things, hopes all things, endures all things. Love never fails.”\n1 Corinthians 13:7–8";
+const CHRISTIAN_CHILD = "“Every good gift and every perfect gift is from above.”\nJames 1:17";
+
+export const defaultArabicPrayer = (occasion: Occasion, faith?: Faith | null) =>
+  faith === "hindu" || faith === "christian" ? "" : MARRIAGE.includes(occasion) ? MARRIAGE_DUA : CHILD.includes(occasion) ? CHILD_DUA : "";
 
 // Most of our guests read 12-hour times ("7:30 PM"); these languages expect 24-hour.
 const H24 = ["fr", "es", "pt", "tr", "fa"];
 const hour12 = (locale: string) => !H24.includes(locale.slice(0, 2));
 
-export const defaultPrayerText = (occasion: Occasion, c: Copy) =>
-  MARRIAGE.includes(occasion) ? c.defaults.marriagePrayer : CHILD.includes(occasion) ? c.defaults.childPrayer : "";
+export const defaultPrayerText = (occasion: Occasion, c: Copy, faith?: Faith | null) => {
+  const kind = MARRIAGE.includes(occasion) ? "marriage" : CHILD.includes(occasion) ? "child" : null;
+  if (!kind) return "";
+  if (faith === "hindu") return kind === "marriage" ? HINDU_MARRIAGE : HINDU_CHILD;
+  if (faith === "christian") return kind === "marriage" ? CHRISTIAN_MARRIAGE : CHRISTIAN_CHILD;
+  return kind === "marriage" ? c.defaults.marriagePrayer : c.defaults.childPrayer;
+};
 
 const val = (custom: string | null | undefined, fallback: string) => (custom == null ? fallback : custom);
 
@@ -209,9 +228,10 @@ export function resolve(data: InviteData, lang: Lang = data.lang): Resolved {
       colors: data.dress.colors,
     },
     prayer: {
-      text: val(data.prayer.text, defaultPrayerText(data.occasion, c)),
-      arabic: val(data.prayer.arabic, defaultArabicPrayer(data.occasion)),
+      text: val(data.prayer.text, defaultPrayerText(data.occasion, c, data.faith)),
+      arabic: val(data.prayer.arabic, defaultArabicPrayer(data.occasion, data.faith)),
     },
+    invocation: data.bismillah === "none" ? (data.invocation ?? "").trim() : "",
     gifts: {
       title: val(data.gifts.title, c.defaults.giftsTitle),
       note: val(data.gifts.note, c.defaults.giftsNote),

@@ -35,7 +35,7 @@ type Props = {
 
 const SITE = "https://enveloved.com";
 
-export function Invitation({ data, replay = 0, credit = true, focus = null, song }: Props) {
+export function Invitation({ data, replay = 0, credit = true, focus = null, song: listed }: Props) {
   const tpl = getTemplate(data.template);
   const [lang, setLang] = useState<Lang>(data.lang);
   // The host changed the main language in the editor: show it.
@@ -48,8 +48,10 @@ export function Invitation({ data, replay = 0, credit = true, focus = null, song
   const r = useMemo(() => resolve(data, guestLang), [data, guestLang]);
   const [phase, setPhase] = useState<Phase>(data.look.opening ? "closed" : "open");
   const [playingState, setPlaying] = useState(false);
-  // A song the host asked for plays even if the music setting is off.
-  const musicOn = data.music.on || Boolean(song);
+  // A song set up for this link plays even if the music setting is off; the host's own song follows the setting.
+  const own = data.music.song;
+  const song = useMemo<Song | undefined>(() => listed ?? (own && data.music.on ? { video: own.video, start: own.start, end: own.end } : undefined), [listed, own, data.music.on]);
+  const musicOn = data.music.on || Boolean(listed);
   const playing = playingState && musicOn;
   const music = useRef<Music | YouTubeSong | null>(null);
   const root = useRef<HTMLDivElement>(null);

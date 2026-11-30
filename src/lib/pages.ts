@@ -1,5 +1,5 @@
 import { CATALOG, CATALOG_BY_ID } from "@/invite/templates/catalog";
-import type { Occasion } from "@/invite/types";
+import type { Faith, Occasion } from "@/invite/types";
 
 import { PREMIUM_DESIGNS } from "./groups";
 import { UNLOCK_PRICE_CENTS, usd } from "./pricing";
@@ -25,6 +25,8 @@ export type LandingPage = {
   featured: string;
   /** Gallery filter: templates that suit any of these. */
   occasions: Occasion[];
+  /** Start invitations from this page in this tradition's wording. */
+  faith?: Faith;
   /** Show exactly these designs instead of filtering by occasion. */
   designs?: string[];
   /** Heading above the gallery, when "Designs for this occasion" doesn't fit. */
@@ -702,6 +704,94 @@ export const PAGES: Record<string, LandingPage> = {
   },
 
   // ── Nikah, walima and more ────────────────────────────────────────────────
+  "hindu-wedding-invitation": {
+    slug: "hindu-wedding-invitation",
+    featured: "mandap",
+    faith: "hindu",
+    label: "Hindu wedding invitation",
+    title: "Hindu Wedding Invitation Maker, Online",
+    description: "Make a Hindu wedding invitation online with Shri Ganeshaya Namah at the top and the haldi, mehndi, sangeet, wedding and reception on one link. Free to make and share.",
+    blurb: "Shri Ganeshaya Namah at the top, and every ceremony on one link.",
+    answer:
+      "Make a Hindu wedding invitation online: choose a design, pick Hindu as the tradition, and the card opens with ॥ श्री गणेशाय नमः ॥ above your names. Add the haldi, mehndi, sangeet, wedding and reception as separate days, each with its own time, venue and map, and send one link to every guest.",
+    occasion: "wedding",
+    occasions: ["wedding"],
+    designs: ["mandap", "mor", "gilded", "marigold", "aatishbazi", "shamiana", "sheeshmahal", "emerald"],
+    galleryHeading: "Designs for a Hindu wedding",
+    lang: "en",
+    sections: [
+      stepsEn("Hindu wedding invitation", "Under Tradition & blessings choose Hindu, then add each ceremony as its own day."),
+      {
+        id: "wording",
+        heading: "The wording a Hindu wedding card needs",
+        items: [
+          { term: "The invocation", text: "॥ श्री गणेशाय नमः ॥ at the top of the card. You can change it to another line, such as Shubh Vivah or your family's own." },
+          { term: "Both families", text: "The hosts' names, then each of the couple as “son of” and “daughter of”, written the way your family writes them." },
+          { term: "A blessing", text: "A line asking guests to bless the couple, with the blessings of Lord Ganesha and the elders. Replace it with a shloka or your own words." },
+          { term: "English or Hindi", text: "Set the invitation in English or in Hindi, and let guests switch between the two." },
+        ],
+      },
+      {
+        id: "days",
+        heading: "Every ceremony on one link",
+        body: "A Hindu wedding is rarely one event. Add the haldi, the mehndi and sangeet, the wedding and the reception as separate days. Each shows its own date, time, venue and directions, the first screen shows the date range, and guests can save all of them to their calendar.\n\nThe Mandap and Mor designs start in this wording. Every other design can be switched to it in the editor, and nothing is fixed: rename a ceremony, remove one, or add a muhurat time in its note.",
+      },
+    ],
+    steps: "how",
+    faqs: [
+      { q: "Can I write the invitation in Hindi?", a: "Yes. Choose Hindi as the main language and the labels, dates and standard wording appear in Hindi. Anything you type yourself stays as you wrote it." },
+      { q: "Can I add the muhurat?", a: "Yes. Put the muhurat time in the wedding's start time, or write it in the note under that day." },
+      { q: "Can I change or remove Shri Ganeshaya Namah?", a: "Yes. The line at the top is a text field: change it, or clear it to leave the top of the card plain." },
+      { q: "How much does it cost?", a: `Making and sharing the invitation is free and includes 100 visits, or 80 on a premium design. Unlimited visits for one invitation are a one-time ${REG}, or ${PREM} on a premium design.` },
+      { q: "Can guests RSVP?", a: "On premium designs, such as Mandap, guests can say whether they are coming, to which ceremonies and how many. On the other designs they can call or message the family contacts you add." },
+    ],
+    group: "tradition",
+    dateModified: "2026-12-01",
+  },
+  "christian-wedding-invitation": {
+    slug: "christian-wedding-invitation",
+    featured: "lace",
+    faith: "christian",
+    label: "Christian wedding invitation",
+    title: "Christian Wedding Invitations, Made Online",
+    description: "Make a Christian wedding invitation online with a Bible verse, the church ceremony and the reception on one link. Classic designs, directions and calendar. Free to make and share.",
+    blurb: "A verse, the church ceremony and the reception on one link.",
+    answer:
+      "Make a Christian wedding invitation online: choose a design, pick Christian as the tradition, and add the church ceremony and the reception with their times and directions. The card can open with a short line such as “By the grace of God” and carry a Bible verse of your choice, and you send it to every guest as one link.",
+    occasion: "wedding",
+    occasions: ["wedding"],
+    designs: ["lace", "filigree", "rosestudy", "wildflower", "botanica", "glasshouse", "atelier", "aisle"],
+    galleryHeading: "Designs for a church wedding",
+    lang: "en",
+    sections: [
+      stepsEn("Christian wedding invitation", "Under Tradition & blessings choose Christian, then add the ceremony and the reception."),
+      {
+        id: "wording",
+        heading: "What a church wedding invitation says",
+        items: [
+          { term: "Who is inviting", text: "“Together with their families”, or the parents' names if they are hosting. Write it your way." },
+          { term: "The ceremony", text: "The church, its address and the time the service starts, with a map and directions." },
+          { term: "The reception", text: "Its own venue and time, so guests know where to go after the service." },
+          { term: "A verse", text: "The card starts with 1 Corinthians 13:7–8. Replace it with the verse you have chosen, or leave it out." },
+        ],
+      },
+      {
+        id: "service",
+        heading: "Ceremony and reception, each with its own details",
+        body: "Many church weddings have the service in one place and the celebration in another. Add them as two events on the same day. Each has its own time, venue and Google Maps and Waze buttons, and guests can save both to their calendar. A programme can show the order of the day, from the service to the first dance.\n\nEvery design can be used with this wording. The line at the top is a text field, so a Nuptial Mass, a blessing or a civil ceremony followed by a church blessing can all be written exactly as you need.",
+      },
+    ],
+    steps: "how",
+    faqs: [
+      { q: "Can I choose my own Bible verse?", a: "Yes. The verse is a text field. Type the verse and its reference, or switch the section off." },
+      { q: "Can I write “Nuptial Mass” or “Holy Matrimony”?", a: "Yes. Every word is editable, including the title on the first screen, the invitation line and the name of each event." },
+      { q: "Can the ceremony and the reception be at different places?", a: "Yes. Add them as two events. Each shows its own venue, time and directions." },
+      { q: "How much does it cost?", a: `Making and sharing the invitation is free and includes 100 visits, or 80 on a premium design. Unlimited visits for one invitation are a one-time ${REG}, or ${PREM} on a premium design.` },
+      { q: "Can guests RSVP?", a: "On premium designs, such as Glasshouse, Atelier Blanc and Clifftop Aisle, guests can say whether they are coming and how many. On the other designs they can call or message the contacts you add." },
+    ],
+    group: "tradition",
+    dateModified: "2026-12-01",
+  },
   "nikah-invitation-card": {
     slug: "nikah-invitation-card",
     featured: "majlis",

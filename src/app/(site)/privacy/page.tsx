@@ -80,7 +80,7 @@ export default function PrivacyPage() {
         <li><strong>Google (Gmail)</strong> holds email you send us, and delivers sign-in emails on days when Cloudflare can&apos;t.</li>
         <li><strong>Vercel and Upstash</strong> host the analytics script and its database, which receive the page view data above.</li>
         <li><strong>Google Maps</strong> loads inside an invitation when it shows a map, and receives the venue, the guest&apos;s IP address and browser details. Google may also use its own cookies there.</li>
-        <li><strong>YouTube</strong> loads on an invitation only if it has been set up to play a song at the host&apos;s request, using YouTube&apos;s privacy-enhanced address. YouTube receives the guest&apos;s IP address and browser details.</li>
+        <li><strong>YouTube</strong> loads on an invitation only if the host has added their own song to it, using YouTube&apos;s privacy-enhanced address. YouTube receives the guest&apos;s IP address and browser details.</li>
         <li><strong>Google Fonts</strong> supplies letter shapes for link preview images. Our server sends the words drawn on the image (names, date, venue), not anyone&apos;s IP address. Fonts on the pages themselves come from this site.</li>
       </ul>
       <p>

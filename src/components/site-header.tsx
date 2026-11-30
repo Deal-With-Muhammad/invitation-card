@@ -8,6 +8,7 @@ import { Logo } from "./logo";
 const nav = [
   { href: "/templates", label: "Designs" },
   { href: "/#how", label: "How it works" },
+  { href: "/pricing", label: "Pricing" },
   { href: "/custom", label: "Custom design" },
   { href: "/my", label: "My invitations" },
 ];

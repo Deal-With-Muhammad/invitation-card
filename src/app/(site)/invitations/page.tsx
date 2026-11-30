@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 const GROUPS: { id: LandingGroup; heading: string; intro: string }[] = [
   { id: "wedding", heading: "Weddings", intro: "From the save the date to the reception, on one link or several." },
   { id: "celebration", heading: "Other celebrations", intro: "Birthdays, new babies, new homes and every other reason to gather." },
-  { id: "tradition", heading: "Nikah, walima & more", intro: "With Bismillah, the salam, a dua and the Hijri date for those who want them." },
+  { id: "tradition", heading: "By tradition", intro: "Hindu, Christian and Muslim wording: the blessing at the top, a verse or prayer, and the ceremonies of each." },
 ];
 
 export default function InvitationsPage() {

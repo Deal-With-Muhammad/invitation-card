@@ -3,6 +3,7 @@ import type { GalleryItem } from "@/components/gallery";
 import { galleryItems } from "@/components/gallery-items";
 import { CustomCta, Features, HowItWorks, OccasionLinks } from "@/components/sections";
 import { Reveal, TemplateRow, VideoHero } from "@/components/templates-showcase";
+import { MadeCounter } from "@/components/made-counter";
 import { TryIt } from "@/components/try-it";
 import { GROUPS, groupOf, NEW_DESIGNS, PREMIUM_DESIGNS } from "@/lib/groups";
 import { PREMIUM_LINK, PremiumDesigns } from "@/components/premium-designs";
@@ -59,6 +60,10 @@ export default function Home() {
           <p className="mt-3 max-w-md text-[16px] leading-relaxed text-muted">
             Every design prints your names, dates and venues as real text, in English, Spanish, French, Arabic, Urdu and more. Change a name and the card changes with it.
           </p>
+          <p className="mt-3 max-w-md text-[16px] leading-relaxed text-muted">
+            Choose the wording of your own tradition, Christian, Hindu or Muslim, or none at all. The blessing at the top, the verse or prayer and the sample days follow, and every line stays yours to edit.
+          </p>
+          <MadeCounter className="mt-6" />
         </div>
         <TryIt />
       </section>

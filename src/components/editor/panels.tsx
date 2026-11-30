@@ -1,9 +1,10 @@
 "use client";
 
 import { Button, Checkbox, Input, Label, TextField } from "@heroui/react";
+import { useState } from "react";
 import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
 
-import { uid } from "@/invite/defaults";
+import { applyFaith, faithOf, uid } from "@/invite/defaults";
 import { NAME_FONTS } from "@/invite/fonts";
 import { copyFor } from "@/invite/i18n";
 import { paletteFor } from "@/invite/look";
@@ -13,6 +14,7 @@ import { TEMPLATE_LIST, getTemplate } from "@/invite/templates";
 import { trackFor } from "@/invite/music-tracks";
 import { isPremium } from "@/lib/groups";
 import { addDays } from "@/invite/time";
+import { parseSong, songLink } from "@/invite/own-song";
 import { LANGS, OCCASIONS, type EventItem, type InviteData, type Lang, type Occasion } from "@/invite/types";
 import { OCCASION_LABEL } from "@/lib/filters";
 
@@ -387,34 +389,64 @@ export function LookPanel({ data, set }: P) {
 
 export function FaithPanel({ data, set }: P) {
   const c = copyFor(data.lang);
+  const faith = faithOf(data);
+  const muslim = faith === "muslim";
   return (
     <>
       <Segmented
-        label="Bismillah at the top"
-        value={data.bismillah}
-        onChange={(v) => set((d) => ({ ...d, bismillah: v }))}
+        label="Tradition"
+        value={faith ?? "none"}
+        onChange={(v) => set((d) => applyFaith(d, v === "none" ? null : v))}
         options={[
           { value: "none", label: "None" },
-          { value: "calligraphy", label: "Calligraphy" },
-          { value: "arabic", label: "Arabic text" },
+          { value: "christian", label: "Christian" },
+          { value: "hindu", label: "Hindu" },
+          { value: "muslim", label: "Muslim" },
         ]}
       />
-      <Toggle label="Salam greeting" hint="السلام عليكم ورحمة الله وبركاته before the families' names" checked={data.salam} onChange={(v) => set((d) => ({ ...d, salam: v }))} />
-      <Toggle label="Hijri date" hint="Shown under each date" checked={data.show.hijri} onChange={(v) => set((d) => ({ ...d, show: { ...d.show, hijri: v } }))} />
-      <Toggle label="A dua / prayer" checked={data.show.prayer} onChange={(v) => set((d) => ({ ...d, show: { ...d.show, prayer: v } }))} />
+      <p className="-mt-1 text-[12.5px] leading-relaxed text-muted">
+        Sets the blessing at the top and the prayer or verse. Sample names and days change with it until you type your own. Every line stays editable.
+      </p>
+      {muslim ? (
+        <>
+          <Segmented
+            label="Bismillah at the top"
+            value={data.bismillah}
+            onChange={(v) => set((d) => ({ ...d, bismillah: v }))}
+            options={[
+              { value: "none", label: "None" },
+              { value: "calligraphy", label: "Calligraphy" },
+              { value: "arabic", label: "Arabic text" },
+            ]}
+          />
+          <Toggle label="Salam greeting" hint="السلام عليكم ورحمة الله وبركاته before the families' names" checked={data.salam} onChange={(v) => set((d) => ({ ...d, salam: v }))} />
+          <Toggle label="Hijri date" hint="Shown under each date" checked={data.show.hijri} onChange={(v) => set((d) => ({ ...d, show: { ...d.show, hijri: v } }))} />
+        </>
+      ) : (
+        <Text
+          label="Line at the top"
+          value={data.invocation ?? ""}
+          onChange={(v) => set((d) => ({ ...d, invocation: v }))}
+          maxLength={80}
+          placeholder={faith === "hindu" ? "॥ श्री गणेशाय नमः ॥" : faith === "christian" ? "By the grace of God" : "Optional: a blessing or a short line"}
+        />
+      )}
+      <Toggle label={muslim ? "A dua / prayer" : "A blessing, verse or prayer"} checked={data.show.prayer} onChange={(v) => set((d) => ({ ...d, show: { ...d.show, prayer: v } }))} />
       {data.show.prayer && (
         <>
+          {muslim && (
+            <Area
+              label="Arabic"
+              value={data.prayer.arabic ?? defaultArabicPrayer(data.occasion, data.faith)}
+              onChange={(v) => set((d) => ({ ...d, prayer: { ...d.prayer, arabic: v } }))}
+              onReset={data.prayer.arabic != null ? () => set((d) => ({ ...d, prayer: { ...d.prayer, arabic: null } })) : null}
+              rows={2}
+              maxLength={300}
+            />
+          )}
           <Area
-            label="Arabic"
-            value={data.prayer.arabic ?? defaultArabicPrayer(data.occasion)}
-            onChange={(v) => set((d) => ({ ...d, prayer: { ...d.prayer, arabic: v } }))}
-            onReset={data.prayer.arabic != null ? () => set((d) => ({ ...d, prayer: { ...d.prayer, arabic: null } })) : null}
-            rows={2}
-            maxLength={300}
-          />
-          <Area
-            label="Meaning or your own words"
-            value={data.prayer.text ?? defaultPrayerText(data.occasion, c)}
+            label={muslim ? "Meaning or your own words" : "Your words"}
+            value={data.prayer.text ?? defaultPrayerText(data.occasion, c, data.faith)}
             onChange={(v) => set((d) => ({ ...d, prayer: { ...d.prayer, text: v } }))}
             onReset={data.prayer.text != null ? () => set((d) => ({ ...d, prayer: { ...d.prayer, text: null } })) : null}
             rows={3}
@@ -572,6 +604,7 @@ export function MotionPanel({ data, set }: P) {
     <>
       <Toggle label="Background music" hint="Starts when guests open the invitation. They can pause it." checked={data.music.on} onChange={(v) => set((d) => ({ ...d, music: { ...d.music, on: v } }))} />
       {data.music.on && <MusicPicker value={data.music.track} suggested={trackFor(data.template)} onChange={(v) => set((d) => ({ ...d, music: { ...d.music, track: v } }))} />}
+      {data.music.on && <OwnSong data={data} set={set} />}
       <div className="border-t border-line pt-4">
         <Toggle label="Auto-scroll" hint="The invitation slowly scrolls by itself after opening. Touching the screen pauses it." checked={data.autoScroll.on} onChange={(v) => set((d) => ({ ...d, autoScroll: { ...d.autoScroll, on: v } }))} />
       </div>
@@ -588,6 +621,59 @@ export function MotionPanel({ data, set }: P) {
         />
       )}
     </>
+  );
+}
+
+/** The host's own song: a YouTube link, and which part of it to play. */
+function OwnSong({ data, set }: P) {
+  const song = data.music.song;
+  const [link, setLink] = useState(song ? songLink(song) : "");
+  const [open, setOpen] = useState(Boolean(song));
+  const parsed = link.trim() ? parseSong(link) : null;
+  const bad = Boolean(link.trim()) && !parsed;
+  const update = (v: string) => {
+    setLink(v);
+    const next = v.trim() ? parseSong(v) : null;
+    set((d) => {
+      const music = { on: d.music.on, track: d.music.track, ...(next ? { song: { ...next, ...(d.music.song?.end && d.music.song.video === next.video ? { end: d.music.song.end } : {}) } } : {}) };
+      return { ...d, music };
+    });
+  };
+  const seconds = (key: "start" | "end") => (v: string) =>
+    set((d) => {
+      if (!d.music.song) return d;
+      const n = Math.max(0, Math.min(43200, Math.round(Number(v) || 0)));
+      const next = { ...d.music.song };
+      if (n > 0) next[key] = n;
+      else delete next[key];
+      return { ...d, music: { ...d.music, song: next } };
+    });
+  if (!open)
+    return (
+      <button type="button" className="text-[13.5px] font-medium text-brand underline-offset-4 hover:underline" onClick={() => setOpen(true)}>
+        Use your own song instead
+      </button>
+    );
+  return (
+    <div className="space-y-3 rounded-2xl bg-paper-2/70 p-3.5">
+      <Text
+        label="Your own song (YouTube link)"
+        value={link}
+        onChange={update}
+        type="url"
+        inputMode="url"
+        maxLength={200}
+        placeholder="https://www.youtube.com/watch?v=…"
+        hint={bad ? "That doesn't look like a YouTube link. Paste the address of the video." : "Guests hear it when they open the invitation, played by YouTube's own player. If it can't play, the piece chosen above plays instead."}
+      />
+      {song && (
+        <div className="grid grid-cols-2 gap-3">
+          <Text label="Start at (seconds)" value={song.start ? String(song.start) : ""} onChange={seconds("start")} inputMode="numeric" maxLength={5} placeholder="0" />
+          <Text label="Stop at (seconds)" value={song.end ? String(song.end) : ""} onChange={seconds("end")} inputMode="numeric" maxLength={5} placeholder="End of the song" />
+        </div>
+      )}
+      <p className="text-[12.5px] leading-relaxed text-muted">It repeats while the invitation is open. Only use a song you are allowed to play to your guests.</p>
+    </div>
   );
 }
 

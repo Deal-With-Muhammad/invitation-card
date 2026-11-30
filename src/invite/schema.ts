@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import { validTimeZone } from "./time";
-import { LANGS, MUSIC_TRACKS, OCCASIONS, type InviteData } from "./types";
+import { FAITHS, LANGS, MUSIC_TRACKS, OCCASIONS, type InviteData } from "./types";
 
 // Server-side check of everything an invitation can contain. Text is only ever
 // rendered as text, and the only links a guest can follow are map links on known
@@ -37,8 +37,10 @@ export const inviteSchema = z.object({
   }),
   lang: z.enum(LANGS),
   langs: z.array(z.enum(LANGS)).min(1).max(LANGS.length),
+  faith: z.enum(FAITHS).optional(),
   bismillah: z.enum(["none", "calligraphy", "arabic"]),
   salam: z.boolean(),
+  invocation: text(80).optional(),
   title: maybe(80),
   hosts: text(300),
   inviteLine: maybe(240),
@@ -93,7 +95,18 @@ export const inviteSchema = z.object({
     rsvp: z.boolean().optional(),
     wishes: z.boolean().optional(),
   }),
-  music: z.object({ on: z.boolean(), track: z.enum(MUSIC_TRACKS) }),
+  music: z.object({
+    on: z.boolean(),
+    track: z.enum(MUSIC_TRACKS),
+    // Only a YouTube video id is kept, never an address, so nothing else can be loaded.
+    song: z
+      .object({
+        video: z.string().regex(/^[A-Za-z0-9_-]{11}$/),
+        start: z.number().int().min(0).max(43200).optional(),
+        end: z.number().int().min(1).max(43200).optional(),
+      })
+      .optional(),
+  }),
   autoScroll: z.object({ on: z.boolean(), speed: z.union([z.literal(1), z.literal(2), z.literal(3)]) }),
 });
 

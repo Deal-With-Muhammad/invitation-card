@@ -179,7 +179,7 @@ export function HeroText({ r, o, children }: { r: Resolved; o: PaintedOpts; chil
   const After = o.HeroAfter;
   return (
     <>
-      {show.blessing && r.data.bismillah !== "none" && <Blessing r={r} className="pt-bless" />}
+      {show.blessing && (r.data.bismillah !== "none" || r.invocation) && <Blessing r={r} className="pt-bless" />}
       {show.title && r.title && <p className="pt-title">{r.title}</p>}
       <Names r={r} className="pt-names" />
       {r.milestone && <p className="pt-milestone">{r.milestone}</p>}

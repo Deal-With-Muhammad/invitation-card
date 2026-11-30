@@ -17,6 +17,7 @@ export const RESERVED = new Set([
   "save-the-date", "destination-wedding-invitation", "wedding-reception-invitation", "baby-shower-invitation",
   "anniversary-invitation", "graduation-invitation", "housewarming-invitation", "party-invitation",
   "invitations", "guides", "cookies", "import",
+  "hindu-wedding-invitation", "christian-wedding-invitation", "muslim-wedding-invitation", "count",
 ]);
 
 export function slugify(s: string) {

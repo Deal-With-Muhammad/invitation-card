@@ -21,7 +21,7 @@ export const site = {
   description: `Make a digital wedding invitation that opens like a film. Choose from ${DESIGNS} animated designs, add your names, date and venue, and share one link. Countdown, maps and calendar built in. Free to start.`,
   tagline: "Invitations you send as a link",
   answer: `Enveloved is an online invitation maker for weddings and every other celebration. Choose one of ${DESIGNS} animated designs, type your names, dates and venue, pick your colours and language, and get one link to send by WhatsApp, text or email. Guests tap it and the invitation opens like a letter, with a countdown, the map and every event, and a button to add it to their calendar. No app, and no sign-up needed to start.`,
-  appDescription: `A web app for making animated digital invitations for weddings, engagements, receptions, save the dates, birthdays, baby showers, graduations, housewarmings, anniversaries and parties, as well as nikah, walima, mehndi and aqiqah. Hosts choose from ${DESIGNS} designs, each with its own tap-to-open animation and several colour palettes or their own colours, then edit every word: names, parents, hosts, the message, and any number of days or events with their own date, time and venue. Optional extras include a countdown, Google Maps and Waze directions, add to calendar, a programme, a dress code with colour swatches, WhatsApp and call buttons, soft background music and auto-scroll, plus RSVP and a wishes wall on premium designs. Religious touches such as Bismillah, a dua and the Hijri date are there for those who want them. Invitations can be shown in ${LANG_COUNT} languages including Spanish, French, Arabic, Urdu and Malay. Publishing gives a short link and a QR code, plus a private link to edit it later.`,
+  appDescription: `A web app for making animated digital invitations for weddings, engagements, receptions, save the dates, birthdays, baby showers, graduations, housewarmings, anniversaries and parties, as well as nikah, walima, mehndi and aqiqah. Hosts choose from ${DESIGNS} designs, each with its own tap-to-open animation and several colour palettes or their own colours, then edit every word: names, parents, hosts, the message, and any number of days or events with their own date, time and venue. Optional extras include a countdown, Google Maps and Waze directions, add to calendar, a programme, a dress code with colour swatches, WhatsApp and call buttons, soft background music and auto-scroll, plus RSVP and a wishes wall on premium designs. The wording follows the tradition the host chooses, Christian, Hindu or Muslim, with its own blessing at the top and a verse or prayer, or stays free of religious wording. Invitations can be shown in ${LANG_COUNT} languages including Spanish, French, Arabic, Urdu and Malay. Publishing gives a short link and a QR code, plus a private link to edit it later.`,
   color: "#1c5652",
   keywords: [
     "digital wedding invitation",
@@ -49,8 +49,9 @@ export const site = {
     "Countdown, Google Maps and Waze, and add to calendar",
     "RSVP and a wishes wall on premium designs",
     "Programme, dress code with colours, WhatsApp and call buttons",
-    "Soft background music and auto-scroll, both optional",
-    "Optional Bismillah, salam, dua and Hijri date",
+    "Auto-scroll, optional",
+    "Wording for any tradition: Christian, Hindu or Muslim blessings, or none at all",
+    "Your own song from a YouTube link, or one of 18 pieces of background music",
     "A short link and a QR code to share, and a private link to edit it later",
     "Free to make and share, no sign-up, no ads",
   ],
@@ -102,8 +103,12 @@ export const site = {
       a: "On Heirloom, yes: your portrait appears inside its gilded frame. The other designs come with their own artwork, and you can change their colours and fonts.",
     },
     {
-      q: "Can I add Bismillah, a dua or the Hijri date?",
-      a: "Yes, if you want them. You can show Bismillah as calligraphy or Arabic text, the salam greeting, a dua for the couple or the baby, and the Hijri date. All of them are optional and off unless you turn them on.",
+      q: "Does it suit Christian, Hindu and Muslim weddings?",
+      a: "Yes, and weddings with no religious wording at all. In the editor, choose your tradition: Christian adds a line such as “By the grace of God” and a Bible verse, Hindu adds ॥ श्री गणेशाय नमः ॥ and a blessing, and Muslim adds the Bismillah, the salam, a dua and the Hijri date. Every line can be changed or switched off.",
+    },
+    {
+      q: "Can I use my own song?",
+      a: "Yes. Paste a YouTube link in the editor and choose where the song starts; guests hear it when they open the invitation, played through YouTube's own player. Or pick one of the 18 pieces of music that come with the site.",
     },
     {
       q: "Can you make a custom design for us?",

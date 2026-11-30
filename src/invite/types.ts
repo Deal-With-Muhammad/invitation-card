@@ -59,6 +59,13 @@ export type Contact = { name: string; phone: string };
 
 export type Bismillah = "none" | "calligraphy" | "arabic";
 
+/** The tradition an invitation's wording follows. Missing means no religious wording at all. */
+export const FAITHS = ["christian", "hindu", "muslim"] as const;
+export type Faith = (typeof FAITHS)[number];
+
+/** The host's own song, played through YouTube's player from `start` to `end` (seconds) on repeat. */
+export type OwnSong = { video: string; start?: number; end?: number };
+
 // New tracks go on the end: published invitations store these ids.
 export const MUSIC_TRACKS = [
   "harp",
@@ -101,8 +108,12 @@ export type InviteData = {
   /** Languages guests can switch to. Always includes `lang`. */
   langs: Lang[];
 
+  /** Chosen in the editor; sets the blessings below and the sample wording. Missing on older invitations. */
+  faith?: Faith;
   bismillah: Bismillah;
   salam: boolean;
+  /** A line at the very top when there is no Bismillah: "॥ श्री गणेशाय नमः ॥", "By the grace of God"… */
+  invocation?: string;
 
   title: string | null;
   hosts: string;
@@ -142,7 +153,7 @@ export type InviteData = {
     wishes?: boolean;
   };
 
-  music: { on: boolean; track: MusicTrack };
+  music: { on: boolean; track: MusicTrack; song?: OwnSong };
   autoScroll: { on: boolean; speed: 1 | 2 | 3 };
 };
 

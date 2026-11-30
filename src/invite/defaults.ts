@@ -1,9 +1,10 @@
 import { trackFor } from "./music-tracks";
 import { isPremium } from "@/lib/groups";
 
+import { INVOCATION } from "./resolve";
 import { metaFor } from "./templates/catalog";
 import { addDays, guessTimeZone, sampleDate } from "./time";
-import type { EventItem, InviteData, Lang, Occasion, Person } from "./types";
+import type { EventItem, Faith, InviteData, Lang, Occasion, Person } from "./types";
 
 // Sample details for each occasion, used when someone opens a template. They are
 // realistic but made up, so the preview looks finished from the first second.
@@ -243,6 +244,89 @@ export function sampleFor(occasion: Occasion): Sample {
   }
 }
 
+/** Designs drawn for a Hindu wedding start with that wording. */
+const HINDU_STYLE = ["mandap", "mor"];
+/** South Asian in look, not tied to a faith. */
+const DESI_STYLE = ["mangni", "aatishbazi", "shamiana"];
+
+/** Occasions whose sample changes with the tradition. */
+const FAITH_SAMPLES: Occasion[] = ["wedding", "engagement", "reception"];
+
+/**
+ * The sample couple, hosts and days for a tradition. Null leaves the occasion's own sample
+ * (the Muslim one) as it is; "none" is a wedding with no religious wording.
+ */
+function faithSample(occasion: Occasion, faith: Faith | "none"): Partial<Sample> | null {
+  if (faith === "muslim" || !FAITH_SAMPLES.includes(occasion)) return null;
+  const d = sampleDate();
+  const plain = { bismillah: "none" as const, salam: false };
+  if (faith === "hindu") {
+    const people = couple("Arjun", "Arjun Sharma", "Mr & Mrs Rajesh Sharma", "Priya", "Priya Mehta", "Mr & Mrs Anil Mehta");
+    const hosts = "Mr & Mrs Rajesh Sharma\nMr & Mrs Anil Mehta";
+    if (occasion === "engagement") return { ...plain, people, hosts, events: [ev({ title: "Sagai", start: "18:30", end: "22:00", venue: "The Courtyard", address: "30 Riverside Walk" })] };
+    if (occasion === "reception") return { ...plain, people, hosts: "Mr & Mrs Rajesh Sharma", events: [ev({ title: "Reception", start: "19:30", end: "23:00", venue: "The Grand Ballroom", address: "14 Garden Avenue" })] };
+    return {
+      ...plain,
+      people,
+      hosts,
+      events: [
+        ev({ title: "Haldi", date: addDays(d, -2), start: "10:00", end: "13:00", venue: "Sharma Residence", address: "5 Orchard Lane" }),
+        ev({ title: "Mehndi & Sangeet", date: addDays(d, -1), start: "18:30", end: "23:00", venue: "The Courtyard", address: "30 Riverside Walk" }),
+        ev({ title: "Wedding", date: d, start: "19:00", end: "23:30", venue: "The Grand Pavilion", address: "14 Garden Avenue" }),
+        ev({ title: "Reception", date: addDays(d, 1), start: "19:30", end: "23:00", venue: "The Grand Ballroom", address: "21 Park Street" }),
+      ],
+      schedule: [],
+    };
+  }
+  const people = couple("Daniel", "Daniel Hayes", "Mr & Mrs Robert Hayes", "Sofia", "Sofia Rossi", "Mr & Mrs Antonio Rossi");
+  const hosts = "Together with their families";
+  if (occasion === "engagement") return { ...plain, people, hosts, events: [ev({ title: "Engagement party", start: "18:30", end: "22:00", venue: "The Olive Terrace", address: "30 Riverside Walk" })] };
+  if (occasion === "reception") return { ...plain, people, hosts, events: [ev({ title: "Reception", start: "18:30", end: "23:30", venue: "The Grand Ballroom", address: "14 Garden Avenue" })] };
+  return {
+    ...plain,
+    people,
+    hosts,
+    events: [
+      ev({ title: "Ceremony", date: d, start: "15:00", end: "16:00", venue: faith === "christian" ? "St Mary’s Church" : "The Orchard Pavilion", address: faith === "christian" ? "2 Church Lane" : "5 Orchard Lane" }),
+      ev({ title: "Reception", date: d, start: "18:00", end: "23:30", venue: "The Grand Ballroom", address: "14 Garden Avenue" }),
+    ],
+    schedule: [],
+  };
+}
+
+/** The tradition an invitation follows: the one chosen, or Muslim for older invitations with the Bismillah or salam. */
+export const faithOf = (data: InviteData): Faith | null => data.faith ?? (data.bismillah !== "none" || data.salam ? "muslim" : null);
+
+const sameDays = (a: EventItem[], b: EventItem[]) => a.length === b.length && a.every((e, i) => e.title === b[i].title && e.venue === b[i].venue && e.address === b[i].address);
+
+/**
+ * Switches an invitation to another tradition (or to none): the blessings follow at once, and the
+ * sample names and days follow too, but only where the host hasn't typed their own yet.
+ */
+export function applyFaith(data: InviteData, faith: Faith | null): InviteData {
+  const was = faithOf(data);
+  const before = { ...sampleFor(data.occasion), ...faithSample(data.occasion, was ?? "none") };
+  const after = { ...sampleFor(data.occasion), ...faithSample(data.occasion, faith ?? "none") };
+  const sampleNames = data.people.every((p) => SAMPLE_NAMES.includes(p.name)) && data.people.length === after.people.length;
+  const sampleDays = sameDays(data.events, before.events);
+  return {
+    ...data,
+    faith: faith ?? undefined,
+    bismillah: faith === "muslim" ? (data.bismillah === "none" ? "calligraphy" : data.bismillah) : "none",
+    salam: faith === "muslim",
+    invocation: (faith && INVOCATION[faith]) || "",
+    prayer: { text: null, arabic: null },
+    ...(sampleNames ? { people: after.people, hosts: after.hosts } : {}),
+    ...(sampleDays ? { events: after.events, schedule: after.schedule } : {}),
+    show: {
+      ...data.show,
+      prayer: faith != null,
+      hijri: faith === "muslim" ? data.show.hijri : false,
+      schedule: sampleDays ? after.schedule.length > 0 : data.show.schedule,
+    },
+  };
+}
+
 const MUSIC_OFF: Occasion[] = ["nikah", "aqiqah"];
 
 /** Special designs (every function in one link) start with all four functions. */
@@ -270,8 +354,14 @@ function urduCard(): Pick<Sample, "people" | "hosts" | "events"> {
   };
 }
 
-export function newInvite(template: string, occasion: Occasion, palette: string, lang: Lang = "en"): InviteData {
-  const base = sampleFor(occasion);
+export function newInvite(template: string, occasion: Occasion, palette: string, lang: Lang = "en", faith?: Faith | "none"): InviteData {
+  // Designs in an Islamic style, and Malay and Urdu cards, start as Muslim invitations; the rest
+  // start with no religious wording. The host can ask for another tradition either way.
+  const muslimStyle = metaFor(template).islamic !== false || lang === "ms" || lang === "ur";
+  const tradition: Faith | "none" = faith ?? (muslimStyle ? "muslim" : HINDU_STYLE.includes(template) ? "hindu" : "none");
+  // South Asian designs keep their long-standing sample (without the Bismillah) unless a tradition was asked for.
+  const keep = faith == null && DESI_STYLE.includes(template);
+  const base = { ...sampleFor(occasion), ...(keep ? null : faithSample(occasion, tradition)) };
   // Yaadein starts in Urdu (with Hindi and English to switch to) unless another language was asked for.
   const urdu = template === "yaadein" && lang === "en";
   if (urdu) lang = "ur";
@@ -290,17 +380,20 @@ export function newInvite(template: string, occasion: Occasion, palette: string,
         }
       : null;
   const sample = urdu ? { ...base, ...urduCard() } : metaFor(template).special ? { ...base, events: allFunctions() } : oneDay ? { ...base, ...oneDay } : base;
-  // Designs that aren't Islamic in style start without the Bismillah; the host can add it.
-  const s = metaFor(template).islamic === false ? { ...sample, bismillah: "none" as const, salam: false } : sample;
+  // Only a Muslim invitation starts with the Bismillah; the host can add it to any other.
+  const s = tradition === "muslim" ? sample : { ...sample, bismillah: "none" as const, salam: false };
+  const chosen: Faith | null = tradition === "none" ? null : tradition === "muslim" ? (s.bismillah !== "none" ? "muslim" : null) : tradition;
   return {
     v: 1,
     template,
     occasion,
     look: { palette, colors: null, namesFont: "", opening: true },
     lang,
-    langs: urdu ? ["ur", "hi", "en"] : lang === "en" ? ["en", "ms", "ur"] : ["en", lang],
+    langs: urdu ? ["ur", "hi", "en"] : lang !== "en" ? ["en", lang] : tradition === "muslim" || keep ? ["en", "ms", "ur"] : tradition === "hindu" ? ["en", "hi"] : ["en", "es", "fr"],
+    ...(chosen ? { faith: chosen } : {}),
     bismillah: s.bismillah,
     salam: s.salam,
+    ...(chosen && INVOCATION[chosen] ? { invocation: INVOCATION[chosen] } : {}),
     title: null,
     hosts: s.hosts,
     inviteLine: null,
@@ -331,7 +424,7 @@ export function newInvite(template: string, occasion: Occasion, palette: string,
       schedule: s.schedule.length > 0,
       dress: s.dressColors.length > 0,
       contacts: s.contacts.length > 0,
-      prayer: s.bismillah !== "none",
+      prayer: chosen != null,
       gifts: true,
       hijri: false,
       // Premium designs start with guest replies on; the host can turn them off.
@@ -357,5 +450,5 @@ export function retargetOccasion(data: InviteData, occasion: Occasion): InviteDa
 export const SAMPLE_NAMES = [
   "Ibrahim", "Zara", "Yusuf", "Maryam", "Omar", "Hania", "Danish", "Aiza", "Rayan", "Noor",
   "Daniel", "Sofia", "Hana", "Aleena", "Sana", "The Rahman family", "Ayaan", "Faisal", "Hira",
-  "Kamran", "Nadia", "Laila",
+  "Kamran", "Nadia", "Laila", "Arjun", "Priya",
 ];

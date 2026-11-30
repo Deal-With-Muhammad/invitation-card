@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 
 import { Editor } from "@/components/editor/editor";
 import { TEMPLATES } from "@/invite/templates";
-import { LANGS, OCCASIONS, type Lang, type Occasion } from "@/invite/types";
+import { FAITHS, LANGS, OCCASIONS, type Faith, type Lang, type Occasion } from "@/invite/types";
 
 export async function generateMetadata(props: PageProps<"/create/[id]">): Promise<Metadata> {
   const { id } = await props.params;
@@ -23,5 +23,7 @@ export default async function CreatePage(props: PageProps<"/create/[id]">) {
   const occasion = typeof sp.occasion === "string" && (OCCASIONS as readonly string[]).includes(sp.occasion) ? (sp.occasion as Occasion) : undefined;
   const palette = typeof sp.palette === "string" && t.meta.palettes.some((p) => p.id === sp.palette) ? sp.palette : undefined;
   const lang = typeof sp.lang === "string" && (LANGS as readonly string[]).includes(sp.lang) ? (sp.lang as Lang) : undefined;
-  return <Editor mode="create" template={t.meta.id} occasion={occasion} palette={palette} lang={lang} />;
+  // "none" asks for no religious wording even on a design that would start with some.
+  const faith = typeof sp.faith === "string" && (sp.faith === "none" || (FAITHS as readonly string[]).includes(sp.faith)) ? (sp.faith as Faith | "none") : undefined;
+  return <Editor mode="create" template={t.meta.id} occasion={occasion} palette={palette} lang={lang} faith={faith} />;
 }

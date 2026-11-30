@@ -6,12 +6,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
-import { newInvite } from "@/invite/defaults";
+import { applyFaith, faithOf, newInvite } from "@/invite/defaults";
 import { FONT_VARS } from "@/invite/fonts";
 import { copyFor } from "@/invite/i18n";
 import { resolve } from "@/invite/resolve";
 import { getTemplate } from "@/invite/templates";
-import type { InviteData, Lang, Occasion } from "@/invite/types";
+import type { Faith, InviteData, Lang, Occasion } from "@/invite/types";
 import { LogoMark } from "@/components/logo";
 import { UnlockButton } from "@/components/unlock";
 import { OCCASION_LABEL } from "@/lib/filters";
@@ -27,10 +27,12 @@ import { clearDraft, DRAFT_IMPORT_UNTIL, fetchFromOldAddress, forgetInvite, load
 import { isUnlimited, visitLimitFor, visitsLeft } from "./visits";
 
 type Props =
-  | { mode: "create"; template: string; occasion?: Occasion; palette?: string; lang?: Lang }
+  | { mode: "create"; template: string; occasion?: Occasion; palette?: string; lang?: Lang; faith?: Faith | "none" }
   | { mode: "edit"; slug: string; token: string; initial: InviteData; views: number; maxViews: number; openEdit: boolean; canManage: boolean };
 
 // Which part of the invitation each panel edits, so the preview can jump there.
+const FAITH_LABEL: Record<Faith | "none", string> = { none: "None", christian: "Christian", hindu: "Hindu", muslim: "Muslim" };
+
 const FOCUS: Record<string, string> = {
   occasion: "hero",
   design: "hero",
@@ -50,7 +52,7 @@ function useStartingData(props: Props) {
     if (props.mode === "edit") return props.initial;
     const tpl = getTemplate(props.template).meta;
     const occasion = props.occasion && tpl.occasions.includes(props.occasion) ? props.occasion : tpl.defaultOccasion;
-    return newInvite(tpl.id, occasion, props.palette ?? tpl.palettes[0].id, props.lang);
+    return newInvite(tpl.id, occasion, props.palette ?? tpl.palettes[0].id, props.lang, props.faith);
   });
   const [restored, setRestored] = useState(false);
 
@@ -63,12 +65,15 @@ function useStartingData(props: Props) {
     if (!draft) return;
     const tpl = getTemplate(props.template).meta;
     const sameDesign = draft.data.template === tpl.id;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is only readable after mount
-    setData({
+    const kept: InviteData = {
       ...draft.data,
       template: tpl.id,
       look: sameDesign ? draft.data.look : { ...draft.data.look, palette: props.palette ?? tpl.palettes[0].id, colors: null, namesFont: "" },
-    });
+    };
+    // A link that asks for a tradition (from a page about it) gets that wording, draft or not.
+    const asked = props.faith === undefined ? undefined : props.faith === "none" ? null : props.faith;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is only readable after mount
+    setData(asked !== undefined && asked !== faithOf(kept) ? applyFaith(kept, asked) : kept);
     setRestored(true);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -255,7 +260,7 @@ export function Editor(props: Props) {
       : []),
     { id: "design", icon: <Shapes className="size-4.5" />, title: "Design", hint: meta.name, body: <CurrentDesign data={data} onChange={() => setSwitching(true)} /> },
     { id: "look", icon: <Palette className="size-4.5" />, title: "Colours & fonts", hint: data.look.palette === "custom" ? "Your own colours" : meta.palettes.find((p) => p.id === data.look.palette)?.name ?? "", body: <LookPanel data={data} set={set} /> },
-    { id: "faith", icon: <Moon className="size-4.5" />, title: "Bismillah, salam & dua", hint: data.bismillah !== "none" || data.salam ? "On" : "Off", body: <FaithPanel data={data} set={set} /> },
+    { id: "faith", icon: <Moon className="size-4.5" />, title: "Tradition & blessings", hint: FAITH_LABEL[faithOf(data) ?? "none"], body: <FaithPanel data={data} set={set} /> },
     { id: "extras", icon: <Sparkles className="size-4.5" />, title: "Sections", hint: "Countdown, map, programme, dress code, contacts", body: <ExtrasPanel data={data} set={set} /> },
     { id: "motion", icon: <Music className="size-4.5" />, title: "Music & auto-scroll", hint: [data.music.on ? "Music on" : "No music", data.autoScroll.on ? "auto-scroll" : ""].filter(Boolean).join(", "), body: <MotionPanel data={data} set={set} /> },
     { id: "language", icon: <Languages className="size-4.5" />, title: "Language", hint: `${c.meta.native}${data.langs.length > 1 ? ` + ${data.langs.length - 1} more` : ""}`, body: <LanguagePanel data={data} set={set} /> },

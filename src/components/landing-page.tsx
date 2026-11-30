@@ -28,13 +28,13 @@ export function LandingPage({ slug }: { slug: string }) {
       <Eyebrow>{ms ? "Percuma · Tanpa daftar" : "Free · No sign-up"}</Eyebrow>
       <h1 className="max-w-3xl font-serif text-[40px] leading-[1.06] text-balance sm:text-[54px]">{page.title}</h1>
       <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-muted">{page.answer}</p>
-      <Link href={`/create/${page.featured}?occasion=${page.occasion}${page.lang === "ms" ? "&lang=ms" : ""}`} className={buttonVariants({ size: "lg", className: "mt-8" })}>
+      <Link href={`/create/${page.featured}?occasion=${page.occasion}${page.lang === "ms" ? "&lang=ms" : ""}${page.faith ? `&faith=${page.faith}` : ""}`} className={buttonVariants({ size: "lg", className: "mt-8" })}>
         {ms ? "Mula buat kad" : "Start with a design"}
       </Link>
 
       <section className="mt-16">
         <h2 className="mb-6 font-serif text-[30px]">{page.galleryHeading ?? (ms ? "Pilih reka bentuk" : "Designs for this occasion")}</h2>
-        <Gallery items={items} occasion={page.occasion} showFilters={false} />
+        <Gallery items={items} occasion={page.occasion} faith={page.faith} showFilters={false} />
       </section>
 
       {page.sections.map((s) => (
