@@ -47,14 +47,16 @@ export const tokenFor = (slug: string) => loadMine().find((m) => m.slug === slug
 export const IMPORTED = "enveloved:imported";
 /** After this, nobody is sent to the old address any more. */
 const IMPORT_UNTIL = Date.UTC(2027, 11, 1);
+/** Drafts being written when the address changed: the new-invitation page only looks for them for two weeks. */
+export const DRAFT_IMPORT_UNTIL = Date.UTC(2026, 11, 15);
 
 /**
  * Sends this browser to the old address once, to bring back what it saved there.
  * Returns true if the page is leaving. `back` must not carry a private key.
  */
-export function fetchFromOldAddress(back: string) {
+export function fetchFromOldAddress(back: string, until = IMPORT_UNTIL) {
   try {
-    if (window.location.hostname !== site.host || Date.now() > IMPORT_UNTIL || localStorage.getItem(IMPORTED)) return false;
+    if (window.location.hostname !== site.host || Date.now() > until || localStorage.getItem(IMPORTED)) return false;
     // Marked before leaving, so a failed trip is never repeated.
     localStorage.setItem(IMPORTED, "asked");
     window.location.replace(`https://${site.legacyHost}/api/handoff?back=${encodeURIComponent(back)}`);

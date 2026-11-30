@@ -5,7 +5,7 @@ import type { NextConfig } from "next";
 // (wrangler.jsonc). While this is false the old host serves the site itself; when
 // true it sends every page to the same path on enveloved.com (301). The API is
 // left alone either way: the payment webhook and /api/handoff are called there.
-const REDIRECT_OLD_HOST = false;
+const REDIRECT_OLD_HOST = true;
 
 const NEW = "https://enveloved.com";
 

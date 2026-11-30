@@ -23,7 +23,7 @@ import { Thumb } from "@/invite/runtime/thumb";
 import { PhotoPicker } from "./photo-picker";
 import { Phone, PreviewFrame } from "./preview";
 import { EditAccess, PublishDialog, ShareDialog } from "./publish";
-import { clearDraft, forgetInvite, loadDraft, saveDraft } from "./storage";
+import { clearDraft, DRAFT_IMPORT_UNTIL, fetchFromOldAddress, forgetInvite, loadDraft, saveDraft } from "./storage";
 import { isUnlimited, visitLimitFor, visitsLeft } from "./visits";
 
 type Props =
@@ -57,6 +57,8 @@ function useStartingData(props: Props) {
   // A draft from an earlier visit keeps its details but takes the design picked now.
   useEffect(() => {
     if (props.mode !== "create") return;
+    // Someone who was writing a draft at the old address when it moved gets it back here.
+    if (fetchFromOldAddress(window.location.pathname + window.location.search, DRAFT_IMPORT_UNTIL)) return;
     const draft = loadDraft();
     if (!draft) return;
     const tpl = getTemplate(props.template).meta;
