@@ -28,7 +28,7 @@ export default function Home() {
 
       <VideoHero
         items={fan}
-        kicker="Free to make · no sign-up · no app"
+        kicker="Free invitation cards · no sign-up · no app"
         lines={[
           ["Invitations", "that", "open"],
           ["like", "a", "film."],

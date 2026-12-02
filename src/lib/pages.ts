@@ -67,6 +67,54 @@ const stepsEn = (what: string, extra: string, heading = `How to make a ${what} o
 
 export const PAGES: Record<string, LandingPage> = {
   // ── Weddings ──────────────────────────────────────────────────────────────
+  "wedding-invitation-card": {
+    slug: "wedding-invitation-card",
+    featured: "rosestudy",
+    label: "Free wedding invitation cards",
+    title: "Free Wedding Invitation Cards, Made Online",
+    description: `Make a free wedding invitation card online: choose from the designs, add your names, date and venue, and share it as a link. Maps, countdown and calendar included. No sign-up.`,
+    blurb: "A wedding card you make for free and send as a link.",
+    answer:
+      "Make a wedding invitation card online for free. Choose a card design, type the couple's names, the families, the date and the venue, and publish it. You get one link to send to every guest; they tap it and the card opens on their phone, with directions, a countdown and a button to save the date.",
+    occasion: "wedding",
+    occasions: ["wedding", "reception", "nikah", "walima"],
+    galleryHeading: "Wedding invitation card designs",
+    lang: "en",
+    sections: [
+      stepsEn("wedding invitation card", "Add each event of the wedding as its own day if there is more than one."),
+      {
+        id: "card",
+        heading: "What goes on a wedding invitation card",
+        items: [
+          { term: "Who is inviting", text: "The parents' names, both families, or “together with their families”. One line, written your way." },
+          { term: "The couple", text: "Both names in large letters, with “son of” and “daughter of” lines if you want them." },
+          { term: "Date, time and place", text: "The day and time of each event and its venue, with a map and Google Maps and Waze buttons." },
+          { term: "The details guests ask about", text: "A programme, the dress code with colour swatches, and a family contact to call or message." },
+        ],
+      },
+      {
+        id: "free",
+        heading: "What “free” includes",
+        body: `${COST} It is not a subscription, and there is no charge to try any design.\n\nA small “Made with Enveloved” line sits at the bottom of each card. We do not print or post paper cards and the card is not a file to download: it is a page that opens from your link, which is why you can still change the venue or the time after you have sent it. If you are printing cards as well, add the QR code so guests can open the online card from the paper one.`,
+      },
+      {
+        id: "kinds",
+        heading: "A card for every kind of wedding",
+        body: "The wording follows the tradition you choose. A Christian card can open with “By the grace of God” and carry a Bible verse; a Hindu card opens with ॥ श्री गणेशाय नमः ॥ and lists the haldi, sangeet, wedding and reception; a Muslim card has the Bismillah, the salam and a dua. Or keep it free of religious wording. The card can be in any of 12 languages, and guests can switch between the ones you allow.",
+      },
+    ],
+    steps: "how",
+    faqs: [
+      { q: "Is the wedding invitation card really free?", a: `Yes. Making, publishing and sharing a card costs nothing and needs no sign-up. Each card includes 100 visits, or 80 on a premium design; unlimited visits for one card are a one-time ${REG}, or ${PREM} on a premium design.` },
+      { q: "Can I download or print the card?", a: "The card is made to be opened as a link, not printed, so there is no file to download. You do get a QR code, which you can put on printed cards or a sign at the venue." },
+      { q: "Can I add our photo to the card?", a: "On the Heirloom design, yes: your portrait appears inside its gilded frame. The other designs use their own artwork." },
+      { q: "How do I send the card to guests?", a: "Copy your link and send it by WhatsApp, text, email or any other app. The link shows a preview with your names, and it opens in the phone's browser with nothing to install." },
+      { q: "Can I edit the card after sending it?", a: "Yes. Open your private edit link, change anything and save. Everyone who has the link sees the new version." },
+    ],
+    group: "wedding",
+    footer: true,
+    dateModified: "2026-12-03",
+  },
   "wedding-invitation-maker": {
     slug: "wedding-invitation-maker",
     featured: "cypress",
@@ -379,6 +427,48 @@ export const PAGES: Record<string, LandingPage> = {
     footer: true,
     dateModified: D,
   },
+  "whatsapp-wedding-invitation": {
+    slug: "whatsapp-wedding-invitation",
+    featured: "silkribbon",
+    label: "WhatsApp wedding invitation",
+    title: "WhatsApp Wedding Invitation: A Card You Send as a Link",
+    description: "Make a wedding invitation for WhatsApp: one link that opens as an animated card with your names, the date, a map and a calendar button. Free to make, nothing for guests to install.",
+    blurb: "One link for WhatsApp that opens as an animated card.",
+    answer:
+      "A WhatsApp wedding invitation works best as a link, not a picture or a PDF. Make your card here, copy its link and paste it into WhatsApp. The message shows a preview with your names; guests tap it and the card opens in their browser with its opening animation, the venue map and a button to save the date.",
+    occasion: "wedding",
+    occasions: ["wedding", "nikah", "reception", "engagement"],
+    galleryHeading: "Cards to send on WhatsApp",
+    lang: "en",
+    sections: [
+      stepsEn("WhatsApp wedding invitation", "Add a family contact so guests can reply to you on WhatsApp from the card.", "How to make a wedding invitation for WhatsApp"),
+      {
+        id: "why",
+        heading: "Why a link works better than a picture or a PDF",
+        items: [
+          { term: "It can change", text: "If the time or the venue changes, edit the card. The link you already sent shows the new details." },
+          { term: "The buttons work", text: "Directions open in Google Maps or Waze, and one tap saves the date to the guest's calendar. A picture can do neither." },
+          { term: "It stays sharp", text: "WhatsApp compresses photos and videos. A link opens the card at full quality every time." },
+          { term: "Guests can reply", text: "Contact buttons on the card open a WhatsApp chat with the person you choose. Premium designs also have an RSVP form." },
+        ],
+      },
+      {
+        id: "send",
+        heading: "Sending it",
+        body: "Paste the link with a short personal line, for example “We would love you to join us” and your names. For a long guest list, a WhatsApp broadcast list sends it to each person privately, which feels more personal than a group and keeps replies out of everyone's notifications.\n\nEvery time the link is opened counts as one visit, and each invitation includes 100 visits, or 80 on a premium design. If your link will be forwarded widely, unlimited visits for that invitation are a one-time payment. We do not send the messages for you and the card does not send reminders.",
+      },
+    ],
+    steps: "how",
+    faqs: [
+      { q: "Does the link show a preview in WhatsApp?", a: "Yes. WhatsApp shows a small card with the couple's names and the date, made from your invitation." },
+      { q: "Do guests need to install anything?", a: "No. The invitation opens in the phone's own browser. It works on iPhone and Android." },
+      { q: "Can guests RSVP on WhatsApp?", a: "Add a contact to the card and guests can message that person on WhatsApp with one tap. On premium designs there is also an RSVP form, and you read the replies on a private page." },
+      { q: "Is it free?", a: `Yes, making and sharing it is free. Each invitation includes 100 visits (80 on premium designs); unlimited visits are a one-time ${REG}, or ${PREM} on a premium design.` },
+      { q: "Can I send it by text or email too?", a: "Yes. It is an ordinary link, so it works anywhere you can paste one." },
+    ],
+    group: "wedding",
+    dateModified: "2026-12-03",
+  },
   "wedding-reception-invitation": {
     slug: "wedding-reception-invitation",
     featured: "chandelier",
@@ -467,6 +557,99 @@ export const PAGES: Record<string, LandingPage> = {
     group: "celebration",
     footer: true,
     dateModified: D,
+  },
+  "birthday-invitation-card": {
+    slug: "birthday-invitation-card",
+    featured: "confetti",
+    label: "Free birthday invitation cards",
+    title: "Free Birthday Invitation Cards Online",
+    description: "Make a free birthday invitation card online for a first birthday, a kids' party or a 30th, 40th or 50th. Add the name, age, time and place and share one link. No sign-up.",
+    blurb: "Free cards for first birthdays, kids' parties and milestone years.",
+    answer:
+      "Make a birthday invitation card online for free. Choose a design, type the name and the age, add the time and place of the party, and share the link. It works for a first birthday, a children's party, an 18th or a 50th, and guests get directions, a countdown and a button to save the date.",
+    occasion: "birthday",
+    occasions: ["birthday", "party"],
+    galleryHeading: "Birthday invitation card designs",
+    lang: "en",
+    sections: [
+      stepsEn("birthday invitation card", "Put the age, or a phrase like “turns 5”, in the big number."),
+      {
+        id: "wording",
+        heading: "What to write on a birthday invitation card",
+        items: [
+          { term: "First birthday", text: "“Our little one is turning one. Please join us to celebrate” with the child's name, the date, the time and the place." },
+          { term: "Kids' party", text: "The child's name and age, the start and end time, and a parent's number so other parents can reply." },
+          { term: "Milestone birthday", text: "“Join us to celebrate Sofia's 30th” with the venue, the dress code if there is one, and when dinner is served." },
+          { term: "Surprise party", text: "Say that it is a surprise in the first line, and ask guests to arrive before the guest of honour." },
+        ],
+      },
+      {
+        id: "free",
+        heading: "Free to make and to send",
+        body: `${COST}\n\nThese are invitation cards for a party, not greeting cards to wish someone a happy birthday. The card opens from a link, so there is nothing to print unless you want to: a QR code is included if you would like to add it to a paper card.`,
+      },
+    ],
+    steps: "how",
+    faqs: [
+      { q: "Are the birthday invitation cards free?", a: `Yes. Making and sharing a card is free, with no sign-up. Each card includes 100 visits; unlimited visits for one card are a one-time ${REG}.` },
+      { q: "Is this for birthday greeting cards?", a: "No. Enveloved makes invitation cards, the kind you send to ask people to a party. It does not make cards for wishing someone a happy birthday." },
+      { q: "Can I make a card for a first birthday?", a: "Yes. Cloud Nine and Confetti Pop suit a first birthday. Write the parents as the hosts and put “1” or “turns one” in the big number." },
+      { q: "Can guests reply?", a: "Add a contact and guests can call or message that person from the card." },
+    ],
+    group: "celebration",
+    dateModified: "2026-12-03",
+  },
+  "free-invitation-cards": {
+    slug: "free-invitation-cards",
+    featured: "envelope",
+    label: "Free invitation cards",
+    title: "Free Invitation Cards for Every Occasion",
+    description: "Make free invitation cards online for weddings, engagements, birthdays, baby showers, graduations and parties. Pick a design, add your details and share one link. No sign-up, no ads.",
+    blurb: "Every design, free to make and share, for any occasion.",
+    answer:
+      "Every invitation card on Enveloved is free to make and to share. Choose a design, pick the occasion, type your details and publish; you get a link to send to your guests. There is no sign-up, there are no ads, and every design is open to try, including the premium ones.",
+    occasion: "party",
+    occasions: [],
+    galleryHeading: "All invitation card designs",
+    lang: "en",
+    sections: [
+      stepsEn("free invitation card", "Choose the occasion and the wording changes to match."),
+      {
+        id: "free",
+        heading: "What you get for free",
+        items: [
+          { term: "Every design", text: "All of them, including the premium designs with RSVP and a wishes wall." },
+          { term: "Publishing and sharing", text: "A short link, a QR code, and a private link to edit the card later." },
+          { term: "100 visits", text: "Each card can be opened 100 times, or 80 times on a premium design. That covers most gatherings." },
+          { term: "No sign-up and no ads", text: "You can make and send a card without an account. A small “Made with Enveloved” line sits at the bottom." },
+        ],
+      },
+      {
+        id: "paid",
+        heading: "The one thing that costs money",
+        body: `If more people will open your card than the visits it includes, unlimited visits for that one card are a one-time ${REG}, or ${PREM} on a premium design. It is not a subscription. A design made only for you is quoted separately, before any work starts.`,
+      },
+      {
+        id: "occasions",
+        heading: "Cards for every occasion",
+        items: [
+          { term: "Weddings", text: "Wedding, engagement, reception, nikah, walima and mehndi cards, in the wording of your tradition." },
+          { term: "Birthdays", text: "First birthdays, kids' parties and milestone years, with the age in big numbers." },
+          { term: "Family occasions", text: "Baby showers, aqiqah, anniversaries, graduations and housewarmings." },
+          { term: "Parties", text: "Dinner parties, reunions, festive lunches and anything else worth inviting people to." },
+        ],
+      },
+    ],
+    steps: "how",
+    faqs: [
+      { q: "Is it free with no catch?", a: `Making, publishing and sharing a card is free. Each card includes 100 visits (80 on premium designs). Only unlimited visits cost money: a one-time ${REG}, or ${PREM} on a premium design.` },
+      { q: "Do I need to sign up?", a: "No. You can make and share a card without an account. Signing in with an emailed code is optional, and keeps your cards in one place." },
+      { q: "Is there a watermark?", a: "There is no watermark over the card. A small “Made with Enveloved” line sits at the very bottom." },
+      { q: "Can I print the cards?", a: "The cards are made to open from a link. We do not make printable files, but each card has a QR code you can add to something you print." },
+    ],
+    group: "celebration",
+    footer: true,
+    dateModified: "2026-12-03",
   },
   "baby-shower-invitation": {
     slug: "baby-shower-invitation",
@@ -704,6 +887,54 @@ export const PAGES: Record<string, LandingPage> = {
   },
 
   // ── Nikah, walima and more ────────────────────────────────────────────────
+  "indian-wedding-invitation": {
+    slug: "indian-wedding-invitation",
+    featured: "mor",
+    label: "Indian wedding invitation",
+    title: "Indian Wedding Invitation Cards, Made Online",
+    description: "Make an Indian wedding invitation card online with every function on one link: haldi, mehndi, sangeet, the wedding and the reception. Hindi, Urdu, Bengali or English. Free to make.",
+    blurb: "Every function on one link, in English, Hindi, Urdu or Bengali.",
+    answer:
+      "Make an Indian wedding invitation online and send every function on one link. Add the haldi, mehndi, sangeet, the wedding and the reception as separate days, each with its own time, venue and map. Choose the wording of your tradition, set the card in English, Hindi, Urdu or Bengali, and share it with family at home and abroad.",
+    occasion: "wedding",
+    occasions: ["wedding"],
+    designs: ["mor", "mandap", "sheeshmahal", "haveli", "zardozi", "marigold", "doli", "aatishbazi", "shamiana", "jharokha", "gulab", "mangni"],
+    galleryHeading: "Designs for an Indian wedding",
+    lang: "en",
+    sections: [
+      stepsEn("Indian wedding invitation", "Add each function as its own day, and choose your tradition under Tradition & blessings."),
+      {
+        id: "functions",
+        heading: "Every function, one link",
+        body: "An Indian wedding is several events over several days, often in different places. Each function you add gets its own date, time, venue, directions and note, so a guest invited to everything sees the whole week, in order, with one button to save all of it to their calendar. Rename any function, add a muhurat or a dress code, or leave out the ones that are for family only.",
+      },
+      {
+        id: "traditions",
+        heading: "The wording of your tradition",
+        items: [
+          { term: "Hindu", text: "॥ श्री गणेशाय नमः ॥ at the top and a line asking guests to bless the couple." },
+          { term: "Muslim", text: "The Bismillah in calligraphy, the salam, a dua for the couple and the Hijri date." },
+          { term: "Christian", text: "A line such as “By the grace of God”, the church ceremony and a Bible verse." },
+          { term: "Sikh and others", text: "The line at the top is yours to write, so ੴ or any other blessing can open the card." },
+        ],
+      },
+      {
+        id: "family",
+        heading: "For family at home and abroad",
+        body: "Relatives in another country open the same link. The times are shown for the place where the wedding is, the countdown is exact wherever they are, and they can switch the card to the language they read best. Grandparents who would rather hold a card can still have one: add the QR code to the cards you print.",
+      },
+    ],
+    steps: "how",
+    faqs: [
+      { q: "Can the card be in Hindi?", a: "Yes, and in Urdu or Bengali. Choose the main language, and let guests switch to English or another one. Anything you type yourself stays as you wrote it." },
+      { q: "Can I put all the functions on one card?", a: "Yes. Add as many days as you need. The first screen shows the date range and the card counts down to the first function." },
+      { q: "Is it free?", a: `Making and sharing the invitation is free and includes 100 visits, or 80 on a premium design. For a large wedding, unlimited visits for one invitation are a one-time ${REG}, or ${PREM} on a premium design.` },
+      { q: "Can guests RSVP?", a: "On premium designs, such as Mandap, guests can say whether they are coming, to which functions and how many. On the other designs they can call or message the family contacts you add." },
+      { q: "Can I play our own song?", a: "Yes. Paste a YouTube link in the editor and choose where the song starts. It plays through YouTube's own player when guests open the card." },
+    ],
+    group: "tradition",
+    dateModified: "2026-12-03",
+  },
   "hindu-wedding-invitation": {
     slug: "hindu-wedding-invitation",
     featured: "mandap",

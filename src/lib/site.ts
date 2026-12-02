@@ -17,14 +17,18 @@ export const site = {
   legacyHost: "invite.dealwithmuhammad.com",
   email: "info@enveloved.com",
   whatsapp: "https://wa.me/601139865270",
-  title: "Enveloved: Digital Wedding Invitations & Online Invitation Maker",
-  description: `Make a digital wedding invitation that opens like a film. Choose from ${DESIGNS} animated designs, add your names, date and venue, and share one link. Countdown, maps and calendar built in. Free to start.`,
+  title: "Enveloved: Free Wedding Invitation Cards & Online Invitation Maker",
+  description: `Make a free wedding invitation card online that opens like a film. Choose from ${DESIGNS} animated designs, add your names, date and venue, and share one link. Birthdays, engagements and parties too. No sign-up.`,
   tagline: "Invitations you send as a link",
   answer: `Enveloved is an online invitation maker for weddings and every other celebration. Choose one of ${DESIGNS} animated designs, type your names, dates and venue, pick your colours and language, and get one link to send by WhatsApp, text or email. Guests tap it and the invitation opens like a letter, with a countdown, the map and every event, and a button to add it to their calendar. No app, and no sign-up needed to start.`,
   appDescription: `A web app for making animated digital invitations for weddings, engagements, receptions, save the dates, birthdays, baby showers, graduations, housewarmings, anniversaries and parties, as well as nikah, walima, mehndi and aqiqah. Hosts choose from ${DESIGNS} designs, each with its own tap-to-open animation and several colour palettes or their own colours, then edit every word: names, parents, hosts, the message, and any number of days or events with their own date, time and venue. Optional extras include a countdown, Google Maps and Waze directions, add to calendar, a programme, a dress code with colour swatches, WhatsApp and call buttons, soft background music and auto-scroll, plus RSVP and a wishes wall on premium designs. The wording follows the tradition the host chooses, Christian, Hindu or Muslim, with its own blessing at the top and a verse or prayer, or stays free of religious wording. Invitations can be shown in ${LANG_COUNT} languages including Spanish, French, Arabic, Urdu and Malay. Publishing gives a short link and a QR code, plus a private link to edit it later.`,
   color: "#1c5652",
   keywords: [
+    "free wedding invitation card",
+    "wedding invitation card",
     "digital wedding invitation",
+    "free invitation cards",
+    "free birthday invitation card",
     "online wedding invitation",
     "wedding invitation maker",
     "wedding invitation",
@@ -119,7 +123,7 @@ export const site = {
       a: "Enveloved is a small independent business that designs and builds online invitations. It runs entirely online and serves hosts in any country. You can reach us at info@enveloved.com.",
     },
   ],
-  updated: { iso: "2026-12-01", label: "December 2026" },
+  updated: { iso: "2026-12-03", label: "December 2026" },
 };
 
 export type Site = typeof site;

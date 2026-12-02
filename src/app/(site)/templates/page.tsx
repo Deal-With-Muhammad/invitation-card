@@ -9,7 +9,7 @@ import { GROUPS, groupOf, NEW_DESIGNS, PREMIUM_DESIGNS } from "@/lib/groups";
 import { PREMIUM_LINK, PremiumDesigns } from "@/components/premium-designs";
 
 export const metadata: Metadata = {
-  title: "Wedding Invitation Templates & Designs for Every Occasion",
+  title: "Free Wedding Invitation Card Templates & Designs for Every Occasion",
   description: `Browse ${CATALOG.length} animated invitation templates for weddings, engagements, receptions, birthdays, baby showers and parties, plus nikah, walima and mehndi. Free to use and share as a link.`,
   alternates: { canonical: "/templates" },
 };

@@ -24,8 +24,8 @@ export async function generateMetadata(props: PageProps<"/templates/[id]">): Pro
   if (!t) return {};
   const occ = t.meta.occasions.slice(0, 3).map((o) => OCCASION_LABEL[o].toLowerCase());
   return {
-    title: `${t.meta.name} Invitation Template for ${occ.join(", ")}`.replace(/, ([^,]*)$/, " & $1"),
-    description: `${t.meta.description} Free to customise and share as a link.`,
+    title: `${t.meta.name}: Free ${OCCASION_LABEL[t.meta.defaultOccasion]} Invitation Card Template`,
+    description: `${t.meta.description} A free invitation card template for ${occ.join(", ").replace(/, ([^,]*)$/, " and $1")}: customise it and share it as a link.`,
     alternates: { canonical: `/templates/${id}` },
     keywords: t.meta.keywords,
   };
