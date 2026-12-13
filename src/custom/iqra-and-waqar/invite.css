@@ -1,0 +1,33 @@
+/* Iqra & Waqar on Nacre: only what the two custom sections add. */
+
+/* both days behind the medallion */
+.t-nacre .nc-sc-day.iw-two {
+  font-size: 50px;
+  white-space: nowrap;
+}
+
+/* the Walima inside the leaf frame */
+.t-nacre .iw-walima .nc-leaf {
+  padding-inline: 21%;
+}
+
+.t-nacre .iw-walima .nc-when {
+  margin-top: 0;
+  font-size: 17px;
+}
+
+.t-nacre .iw-walima .iw-venue {
+  margin-top: 20px;
+  font-size: 27px;
+}
+
+.t-nacre .iw-walima .iw-addr {
+  margin-top: 10px;
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  text-wrap: balance;
+}
+
+.t-nacre .iw-walima .inv-actions {
+  margin-top: 22px;
+}

@@ -118,6 +118,34 @@ export const CUSTOM: Record<string, CustomInvite> = {
       venue: "Pearl Banquet, Mazgaon",
     },
   },
+  "iqra-and-waqar": {
+    title: "The Wedding of Iqra & Waqar",
+    description: "Barat & Walima · 2 & 3 January 2027 · Lahore — tap to open",
+    themeColor: "#d9bfca",
+    poster: "/custom/iqra-and-waqar/poster.webp",
+    og: {
+      p: { id: "pearl", name: "Pearl", bg: "#f5eff1", ink: "#55424f", accent: "#96748a", soft: "#e3d1da" },
+      art: "/custom/iqra-and-waqar/og.jpg",
+      title: "The Wedding of",
+      names: "Iqra & Waqar",
+      date: "2 & 3 January 2027",
+      venue: "Lahore",
+    },
+  },
+  "iqra-weds-waqar": {
+    title: "The Wedding of Iqra & Waqar",
+    description: "Saturday 2 January 2027 · 12:30 PM · Viceroy by Mughal-e-Azam, Lahore — tap to open",
+    themeColor: "#d9bfca",
+    poster: "/custom/iqra-and-waqar/poster.webp",
+    og: {
+      p: { id: "pearl", name: "Pearl", bg: "#f5eff1", ink: "#55424f", accent: "#96748a", soft: "#e3d1da" },
+      art: "/custom/iqra-and-waqar/og.jpg",
+      title: "The Wedding of",
+      names: "Iqra & Waqar",
+      date: "Saturday 2 January 2027",
+      venue: "Viceroy, Lahore",
+    },
+  },
 };
 
 export const customFor = (slug: string): CustomInvite | null => (Object.hasOwn(CUSTOM, slug) ? CUSTOM[slug] : null);

@@ -8,7 +8,7 @@ import { rootStyle } from "../look";
 import { resolve } from "../resolve";
 import { getTemplate } from "../templates";
 import type { Song } from "../songs";
-import type { Phase } from "../templates/types";
+import type { Phase, Template } from "../templates/types";
 import type { InviteData, Lang } from "../types";
 import { useAutoScroll } from "./auto-scroll";
 import { Music } from "./music";
@@ -31,12 +31,14 @@ type Props = {
   focus?: string | null;
   /** A real song to play instead of the synthesised music. */
   song?: Song;
+  /** A custom invitation's own take on its design (some sections replaced), instead of the one `data.template` names. */
+  template?: Template;
 };
 
 const SITE = "https://enveloved.com";
 
-export function Invitation({ data, replay = 0, credit = true, focus = null, song: listed }: Props) {
-  const tpl = getTemplate(data.template);
+export function Invitation({ data, replay = 0, credit = true, focus = null, song: listed, template }: Props) {
+  const tpl = template ?? getTemplate(data.template);
   const [lang, setLang] = useState<Lang>(data.lang);
   // The host changed the main language in the editor: show it.
   const [mainLang, setMainLang] = useState(data.lang);
