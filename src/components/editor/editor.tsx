@@ -320,7 +320,7 @@ export function Editor(props: Props) {
             <div className="mt-6 rounded-2xl border border-line bg-card p-3.5">
               <p className="text-[13px] font-medium text-muted">Visits</p>
               <p className="mt-1 mb-3 text-[14px]">
-                {visitsLeft(props.views, maxViews)}. Every opening of the link counts, yours too. Unlimited visits are a one-time payment.
+                {visitsLeft(props.views, maxViews)}. Every opening of the link counts, yours too. Unlimited visits are a one-time payment; message us on WhatsApp to get them.
               </p>
               <UnlockButton slug={published.slug} template={data.template} />
             </div>

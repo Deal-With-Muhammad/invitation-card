@@ -2,11 +2,12 @@
 
 import { useEffect, useState } from "react";
 
-import { tierFor, usd, UNLOCK_PRICE_CENTS, type LocalPrice, type Tier } from "@/lib/pricing";
+import { PAY_ONLINE, tierFor, usd, UNLOCK_PRICE_CENTS, type LocalPrice, type Tier } from "@/lib/pricing";
+import { site } from "@/lib/site";
 
 // "Unlimited visits" for one invitation: the price in the visitor's own currency,
-// and a button that opens the Lemon Squeezy checkout. Used on the "this
-// invitation is full" page, in the editor and on My invitations.
+// and a button that opens the Lemon Squeezy checkout, or WhatsApp while PAY_ONLINE
+// is off. Used on the "this invitation is full" page, in the editor and on My invitations.
 
 type PriceInfo = { enabled: boolean; prices: Record<Tier, LocalPrice> };
 
@@ -27,7 +28,12 @@ export function usePrice(template: string) {
     };
   }, []);
   const tier = tierFor(template);
-  return { enabled: info?.enabled ?? false, loaded: info !== null, price: info?.prices[tier] ?? null, fallback: usd(UNLOCK_PRICE_CENTS[tier]) };
+  return {
+    enabled: info?.enabled ?? false,
+    loaded: info !== null,
+    price: info?.prices[tier] ?? null,
+    fallback: usd(UNLOCK_PRICE_CENTS[tier]),
+  };
 }
 
 /** "₹540" with "US$6" after it, or just "US$6". */
@@ -38,7 +44,10 @@ export function priceLabel(p: LocalPrice | null, fallback: string) {
 
 async function startCheckout(slug: string): Promise<string | null> {
   const res = await fetch(`/api/invites/${slug}/unlock`, { method: "POST" });
-  const j = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
+  const j = (await res.json().catch(() => ({}))) as {
+    url?: string;
+    error?: string;
+  };
   if (j.url) {
     window.location.href = j.url;
     return null;
@@ -55,7 +64,37 @@ type Props = {
   compact?: boolean;
 };
 
-export function UnlockButton({ slug, template, tone = "light", compact = false }: Props) {
+export function UnlockButton(props: Props) {
+  return PAY_ONLINE ? <CheckoutButton {...props} /> : <WhatsAppButton {...props} />;
+}
+
+/** The WhatsApp message a host sends to ask for unlimited visits. */
+export const unlimitedAsk = (slug: string) => `Hi, I'd like unlimited visits for my Enveloved invitation: ${site.host}/${slug}`;
+
+function WhatsAppButton({ slug, template, tone = "light", compact = false }: Props) {
+  const { price, fallback } = usePrice(template);
+  const amount = price?.local ?? price?.usd ?? fallback;
+  const button = tone === "dark" ? "bg-gold-light text-deep hover:bg-ivory" : "bg-brand text-white hover:bg-brand/90";
+  return (
+    <div className={compact ? "" : "grid gap-2"}>
+      <a
+        href={`${site.whatsapp}?text=${encodeURIComponent(unlimitedAsk(slug))}`}
+        target="_blank"
+        rel="noopener"
+        className={`inline-block rounded-full text-center font-medium transition-colors ${button} ${compact ? "px-3.5 py-1.5 text-[13px]" : "px-5 py-3 text-[15px]"}`}
+      >
+        {compact ? `Unlimited visits · ${amount}` : "Message us on WhatsApp"}
+      </a>
+      {!compact && (
+        <p className={`text-[12.5px] leading-relaxed ${tone === "dark" ? "text-ivory/65" : "text-muted"}`}>
+          We&apos;ll switch on unlimited visits for this invitation. {price?.local ? `One-time ${price.usd}, about ${price.local}.` : `One-time ${amount}.`}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function CheckoutButton({ slug, template, tone = "light", compact = false }: Props) {
   const { enabled, loaded, price, fallback } = usePrice(template);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -72,10 +111,7 @@ export function UnlockButton({ slug, template, tone = "light", compact = false }
   };
 
   const amount = price?.local ?? price?.usd ?? fallback;
-  const button =
-    tone === "dark"
-      ? "bg-gold-light text-deep hover:bg-ivory"
-      : "bg-brand text-white hover:bg-brand/90";
+  const button = tone === "dark" ? "bg-gold-light text-deep hover:bg-ivory" : "bg-brand text-white hover:bg-brand/90";
   return (
     <div className={compact ? "" : "grid gap-2"}>
       <button

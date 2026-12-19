@@ -41,7 +41,7 @@ const PLANS = [
       `${PREM} for a premium design, which has RSVP and a wishes wall`,
       "No visit limit for as long as the invitation stays on the site",
       "A one-time payment, not a subscription",
-      "Paid in US dollars through Lemon Squeezy",
+      "Message us on WhatsApp to get them",
     ],
   },
   {
@@ -76,7 +76,7 @@ const FAQS = [
   },
   {
     q: "How do I pay?",
-    a: "From the editor after publishing, from your invitations page, or from the page guests see when an invitation is full. The payment is processed by Lemon Squeezy, our payment provider, and unlimited visits switch on as soon as it goes through.",
+    a: "Tap “Get unlimited visits” in the editor after publishing, on your invitations page, or on the page guests see when an invitation is full. It opens WhatsApp with a message to us that names your invitation; we reply with how to pay and switch on unlimited visits for you.",
   },
   {
     q: "Which currency is the price in?",
